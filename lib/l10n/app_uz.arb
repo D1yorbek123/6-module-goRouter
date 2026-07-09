@@ -1,0 +1,166 @@
+{
+  "@@locale": "uz",
+
+  "appTitle": "ShopIn",
+
+  "pleaseFillAllFields": "Iltimos, barcha maydonlarni to'ldiring",
+  "facebookLoginSuccess": "Facebook orqali muvaffaqiyatli kirdingiz!",
+  "welcomeBack": "ShopIn'ga qaytganingizdan xursandmiz!",
+  "accountCreated": "Hisob muvaffaqiyatli yaratildi!",
+
+  "recoverAccount": "Hisobni tiklash",
+  "inbox": "Kelgan xatlar",
+  "shopin": "Shopin",
+  "toMe": "menga",
+  "resetPasswordEmailTitle": "Shopin parolingizni tiklang",
+  "clickButtonSetupPassword": "Yangi parol o'rnatish uchun quyidagi tugmani bosing.",
+  "linkExpire": "Ushbu havola 1 soatdan so'ng eskiradi.",
+  "emailWord": "email",
+  "usWord": "biz",
+  "resetPassword": "Parolni tiklash",
+
+  "newPassword": "Yangi parol",
+  "enterNewPassword": "Yangi parolingizni kiriting",
+  "pleaseEnterPassword": "Iltimos, parolingizni kiriting",
+  "passwordMinLength": "Parol kamida 6 ta belgidan iborat bo'lishi kerak",
+  "confirmPassword": "Parolni tasdiqlang",
+  "confirmNewPassword": "Yangi parolingizni tasdiqlang",
+  "pleaseConfirmPassword": "Iltimos, parolingizni tasdiqlang",
+  "passwordsDoNotMatch": "Parollar mos kelmadi",
+  "save": "Saqlash",
+
+  "back": "Orqaga",
+  "instructionsSent": "Ko'rsatmalar yuborildi!",
+  "checkInbox": "Pochtangizni tekshiring va parolni tiklash uchun ko'rsatmalarga amal qiling.",
+  "goToEmail": "Pochtaga o'tish",
+
+  "passwordResetTitle": "Parolni tiklash",
+  "email": "Email",
+  "enterEmailAddress": "Email manzilingizni kiriting",
+  "pleaseEnterEmail": "Iltimos, emailingizni kiriting",
+  "pleaseEnterValidEmail": "Iltimos, to'g'ri email kiriting",
+  "send": "Yuborish",
+
+  "checkout": "To'lov",
+  "shippingAddress": "Yetkazib berish manzili",
+  "change": "O'zgartirish",
+  "payment": "To'lov",
+  "reviewProducts": "Mahsulotlarni ko'rib chiqish",
+  "placeOrder": "Buyurtma berish",
+
+  "congratulations": "Tabriklaymiz",
+  "orderPlaced": "Buyurtmangiz muvaffaqiyatli qabul qilindi.",
+  "continueShopping": "Xaridni davom ettirish",
+
+  "emptyCart": "Savatni tozalash",
+  "emptyCartConfirm": "Savatdagi barcha mahsulotlarni o'chirishga ishonchingiz komilmi?",
+  "cancel": "Bekor qilish",
+  "yourCart": "Sizning savatingiz",
+  "checkOut": "To'lovga o'tish",
+  "delete": "O'chirish",
+  "deleteItemConfirm": "\"{name}\" mahsulotini savatdan o'chirishga ishonchingiz komilmi?",
+  "cartEmpty": "Savatingiz bo'sh",
+  "lookingForIdeas": "G'oyalar izlayapsizmi?",
+  "exploreNewProducts": "Yangi mahsulotlarni ko'rish",
+
+  "shopinSpaced": "S H O P I N",
+  "amazingShopping": "Ajoyib xarid",
+  "experienceNewWay": "Xaridning yangi usulini his qiling.",
+  "explore": "Ko'rish",
+
+  "facebookCom": "facebook.com",
+  "loginWithFacebook": "Facebook orqali kirish",
+  "shopinWillReceive": "Shopin quyidagilarni oladi",
+  "publicProfileFriends": "ochiq profilingiz va do'stlar ro'yxatingiz",
+  "continueLabel": "Davom etish",
+  "shopinNoPost": "Shopin sizning nomingizdan Facebook'da post joylamaydi.",
+
+  "addToCart": "Savatga qo'shish",
+
+  "accountCreatedSuccess": "Hisobingiz muvaffaqiyatli yaratildi.",
+  "signIn": "Kirish",
+
+  "paymentMethod": "To'lov usuli",
+  "name": "Ism",
+  "cardNumber": "Karta raqami",
+  "expiryDate": "Amal qilish muddati",
+  "cvc": "CVC",
+  "setDefaultPayment": "Standart to'lov usuli sifatida o'rnatish",
+  "next": "Keyingi",
+
+  "password": "Parol",
+  "enterEmail": "Emailingizni kiriting",
+  "enterYourPassword": "Parolingizni kiriting",
+  "signInWithFacebook": "Facebook orqali kirish",
+  "signUp": "Ro'yxatdan o'tish",
+  "forgotPassword": "Parolni unutdingizmi",
+
+  "enterFullName": "To'liq ismingizni kiriting",
+  "pleaseEnterName": "Iltimos, ismingizni kiriting",
+  "nameMinLength": "Ism kamida 2 ta belgidan iborat bo'lishi kerak",
+  "createPassword": "Parol yarating",
+  "confirmPasswordLabel": "Parolni tasdiqlang",
+  "confirmYourPassword": "Parolingizni tasdiqlang",
+
+  "resetSuccessMessage": "Parolingizni muvaffaqiyatli tikladingiz. Kirish uchun yangi parolingizdan foydalaning.",
+
+  "categoryNew": "Yangi",
+  "furniture": "Mebel",
+  "electronic": "Elektronika",
+  "fashion": "Moda",
+  "productList": "Mahsulotlar ro'yxati",
+
+  "country": "Davlat",
+  "townCity": "Shahar",
+  "postcode": "Pochta indeksi",
+  "street": "Ko'cha",
+  "defaultShippingBilling": "Bu sizning standart yetkazib berish manzilingiz bo'ladi. Bu sizning standart hisob-kitob manzilingiz bo'ladi.",
+
+  "itemsCount": "{count} ta mahsulot",
+  "@itemsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteItemTitle": "{name} o'chirilsinmi?",
+  "@deleteItemTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "enterEmailResetInstruction": "Hisobingizga bog'langan emailni kiriting, biz sizga parolni tiklash bo'yicha ko'rsatmalar yuboramiz.",
+  "hiGabriel": "Salom, Gabriel,",
+  "resetRequestReceived": "Biz sizning Shopin hisobingiz parolini tiklash so'rovini oldik.",
+  "ifYouDidntInitiate": "Agar bu so'rovni siz yubormagan bo'lsangiz, iltimos ",
+  "andLetUsKnow": " va bizga darhol xabar bering.",
+  "reviewsCount": "{count} ta sharh",
+  "@reviewsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewsTitle": "Sharhlar ({count})",
+  "@reviewsTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewLeftOn": "{date}",
+  "@reviewLeftOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "dontHaveAccount": "Hisobingiz yo'qmi? ",
+  "alreadyHaveAccount": "Hisobingiz bormi? "
+}

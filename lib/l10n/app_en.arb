@@ -1,0 +1,177 @@
+
+{
+  "@@locale": "en",
+
+  "appTitle": "ShopIn",
+  "@appTitle": {
+    "description": "Application title"
+  },
+
+  "pleaseFillAllFields": "Please fill all fields",
+  "facebookLoginSuccess": "Logged in successfully with Facebook!",
+  "welcomeBack": "Welcome back to ShopIn!",
+  "accountCreated": "Account created successfully!",
+
+  "recoverAccount": "Recover account",
+  "inbox": "Inbox",
+  "shopin": "Shopin",
+  "toMe": "to me",
+  "resetPasswordEmailTitle": "Reset your Shopin password",
+  "clickButtonSetupPassword": "Click the button below to setup a new password.",
+  "linkExpire": "This link will expire in 1 hour.",
+  "emailWord": "email",
+  "usWord": "us",
+  "resetPassword": "Reset Password",
+
+  "newPassword": "New Password",
+  "enterNewPassword": "Enter your new password",
+  "pleaseEnterPassword": "Please enter your password",
+  "passwordMinLength": "Password must be at least 6 characters",
+  "confirmPassword": "Confirm Password",
+  "confirmNewPassword": "Confirm your new password",
+  "pleaseConfirmPassword": "Please confirm your password",
+  "passwordsDoNotMatch": "Passwords do not match",
+  "save": "Save",
+
+  "back": "Back",
+  "instructionsSent": "Instructions sent!",
+  "checkInbox": "Check your inbox and follow the instructions to reset your password.",
+  "goToEmail": "Go to Email",
+
+  "passwordResetTitle": "Password Reset",
+  "email": "Email",
+  "enterEmailAddress": "Enter your email address",
+  "pleaseEnterEmail": "Please enter your email",
+  "pleaseEnterValidEmail": "Please enter a valid email",
+  "send": "Send",
+
+  "checkout": "Checkout",
+  "shippingAddress": "Shipping Address",
+  "change": "Change",
+  "payment": "Payment",
+  "reviewProducts": "Review Products",
+  "placeOrder": "Place Order",
+
+  "congratulations": "Congratulations",
+  "orderPlaced": "Your order has been successfully placed.",
+  "continueShopping": "Continue Shopping",
+
+  "emptyCart": "Empty Cart",
+  "emptyCartConfirm": "Are you sure you want to delete all items in your cart?",
+  "cancel": "Cancel",
+  "yourCart": "Your Cart",
+  "checkOut": "Check Out",
+  "delete": "Delete",
+  "deleteItemConfirm": "Are you sure you want to delete \"{name}\" from your cart?",
+  "@deleteItemConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cartEmpty": "Your cart is empty",
+  "lookingForIdeas": "Looking for ideas?",
+  "exploreNewProducts": "Explore New Products",
+
+  "shopinSpaced": "S H O P I N",
+  "amazingShopping": "Amazing shopping",
+  "experienceNewWay": "Experience a new way of shopping.",
+  "explore": "Explore",
+
+  "facebookCom": "facebook.com",
+  "loginWithFacebook": "Log in with Facebook",
+  "shopinWillReceive": "Shopin will receive",
+  "publicProfileFriends": "your public profile and friends list",
+  "continueLabel": "Continue",
+  "shopinNoPost": "Shopin will not post on your behalf on Facebook.",
+
+  "addToCart": "Add to Cart",
+
+  "accountCreatedSuccess": "Your account has been successfully created.",
+  "signIn": "Sign In",
+
+  "paymentMethod": "Payment Method",
+  "name": "Name",
+  "cardNumber": "Card number",
+  "expiryDate": "Expiry Date",
+  "cvc": "CVC",
+  "setDefaultPayment": "Set as your default payment method",
+  "next": "Next",
+
+  "password": "Password",
+  "enterEmail": "Enter your email",
+  "enterYourPassword": "Enter your password",
+  "signInWithFacebook": "Sign in with Facebook",
+  "signUp": "Sign Up",
+  "forgotPassword": "Forgot password",
+
+  "enterFullName": "Enter your full name",
+  "pleaseEnterName": "Please enter your name",
+  "nameMinLength": "Name must be at least 2 characters",
+  "createPassword": "Create a password",
+  "confirmPasswordLabel": "Confirm password",
+  "confirmYourPassword": "Confirm your password",
+
+  "resetSuccessMessage": "You successfully reset your password. Please use your new password to sign in.",
+
+  "categoryNew": "New",
+  "furniture": "Furniture",
+  "electronic": "Electronic",
+  "fashion": "Fashion",
+  "productList": "Product List",
+
+  "country": "Country",
+  "townCity": "Town / City",
+  "postcode": "Postcode",
+  "street": "Street",
+  "defaultShippingBilling": "This will be your default shipping address. This will be your default billing address.",
+
+  "itemsCount": "{count} items",
+  "@itemsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteItemTitle": "Delete {name}?",
+  "@deleteItemTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "enterEmailResetInstruction": "Enter the email associated with your account and we'll send you instructions to reset your password.",
+  "hiGabriel": "Hi Gabriel,",
+  "resetRequestReceived": "We received a request to reset the password for your Shopin account.",
+  "ifYouDidntInitiate": "If you didn't initiate this request, please ",
+  "andLetUsKnow": " and let us know immediately.",
+  "reviewsCount": "{count} Reviews",
+  "@reviewsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewsTitle": "Reviews ({count})",
+  "@reviewsTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewLeftOn": "{date}",
+  "@reviewLeftOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "dontHaveAccount": "Don't have an account? ",
+  "alreadyHaveAccount": "Already have an account? "
+}

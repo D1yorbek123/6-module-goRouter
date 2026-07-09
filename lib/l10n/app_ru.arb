@@ -1,0 +1,166 @@
+{
+  "@@locale": "ru",
+
+  "appTitle": "ShopIn",
+
+  "pleaseFillAllFields": "Пожалуйста, заполните все поля",
+  "facebookLoginSuccess": "Вы успешно вошли через Facebook!",
+  "welcomeBack": "С возвращением в ShopIn!",
+  "accountCreated": "Аккаунт успешно создан!",
+
+  "recoverAccount": "Восстановить аккаунт",
+  "inbox": "Входящие",
+  "shopin": "Shopin",
+  "toMe": "мне",
+  "resetPasswordEmailTitle": "Сбросить пароль Shopin",
+  "clickButtonSetupPassword": "Нажмите кнопку ниже, чтобы установить новый пароль.",
+  "linkExpire": "Эта ссылка истечёт через 1 час.",
+  "emailWord": "email",
+  "usWord": "нам",
+  "resetPassword": "Сбросить пароль",
+
+  "newPassword": "Новый пароль",
+  "enterNewPassword": "Введите новый пароль",
+  "pleaseEnterPassword": "Пожалуйста, введите пароль",
+  "passwordMinLength": "Пароль должен содержать не менее 6 символов",
+  "confirmPassword": "Подтвердите пароль",
+  "confirmNewPassword": "Подтвердите новый пароль",
+  "pleaseConfirmPassword": "Пожалуйста, подтвердите пароль",
+  "passwordsDoNotMatch": "Пароли не совпадают",
+  "save": "Сохранить",
+
+  "back": "Назад",
+  "instructionsSent": "Инструкции отправлены!",
+  "checkInbox": "Проверьте почту и следуйте инструкциям для сброса пароля.",
+  "goToEmail": "Перейти к почте",
+
+  "passwordResetTitle": "Сброс пароля",
+  "email": "Email",
+  "enterEmailAddress": "Введите ваш email адрес",
+  "pleaseEnterEmail": "Пожалуйста, введите email",
+  "pleaseEnterValidEmail": "Пожалуйста, введите корректный email",
+  "send": "Отправить",
+
+  "checkout": "Оформление заказа",
+  "shippingAddress": "Адрес доставки",
+  "change": "Изменить",
+  "payment": "Оплата",
+  "reviewProducts": "Просмотр товаров",
+  "placeOrder": "Оформить заказ",
+
+  "congratulations": "Поздравляем",
+  "orderPlaced": "Ваш заказ успешно оформлен.",
+  "continueShopping": "Продолжить покупки",
+
+  "emptyCart": "Очистить корзину",
+  "emptyCartConfirm": "Вы уверены, что хотите удалить все товары из корзины?",
+  "cancel": "Отмена",
+  "yourCart": "Ваша корзина",
+  "checkOut": "Оформить",
+  "delete": "Удалить",
+  "deleteItemConfirm": "Вы уверены, что хотите удалить \"{name}\" из корзины?",
+  "cartEmpty": "Ваша корзина пуста",
+  "lookingForIdeas": "Ищете идеи?",
+  "exploreNewProducts": "Смотреть новые товары",
+
+  "shopinSpaced": "S H O P I N",
+  "amazingShopping": "Удивительный шопинг",
+  "experienceNewWay": "Почувствуйте новый способ покупок.",
+  "explore": "Смотреть",
+
+  "facebookCom": "facebook.com",
+  "loginWithFacebook": "Войти через Facebook",
+  "shopinWillReceive": "Shopin получит",
+  "publicProfileFriends": "ваш публичный профиль и список друзей",
+  "continueLabel": "Продолжить",
+  "shopinNoPost": "Shopin не будет публиковать от вашего имени в Facebook.",
+
+  "addToCart": "Добавить в корзину",
+
+  "accountCreatedSuccess": "Ваш аккаунт успешно создан.",
+  "signIn": "Войти",
+
+  "paymentMethod": "Способ оплаты",
+  "name": "Имя",
+  "cardNumber": "Номер карты",
+  "expiryDate": "Срок действия",
+  "cvc": "CVC",
+  "setDefaultPayment": "Установить как способ оплаты по умолчанию",
+  "next": "Далее",
+
+  "password": "Пароль",
+  "enterEmail": "Введите ваш email",
+  "enterYourPassword": "Введите ваш пароль",
+  "signInWithFacebook": "Войти через Facebook",
+  "signUp": "Зарегистрироваться",
+  "forgotPassword": "Забыли пароль",
+
+  "enterFullName": "Введите ваше полное имя",
+  "pleaseEnterName": "Пожалуйста, введите ваше имя",
+  "nameMinLength": "Имя должно содержать не менее 2 символов",
+  "createPassword": "Создайте пароль",
+  "confirmPasswordLabel": "Подтвердите пароль",
+  "confirmYourPassword": "Подтвердите ваш пароль",
+
+  "resetSuccessMessage": "Вы успешно сбросили пароль. Используйте новый пароль для входа.",
+
+  "categoryNew": "Новое",
+  "furniture": "Мебель",
+  "electronic": "Электроника",
+  "fashion": "Мода",
+  "productList": "Список товаров",
+
+  "country": "Страна",
+  "townCity": "Город",
+  "postcode": "Почтовый индекс",
+  "street": "Улица",
+  "defaultShippingBilling": "Это будет вашим адресом доставки по умолчанию. Это будет вашим адресом для выставления счетов по умолчанию.",
+
+  "itemsCount": "{count} товаров",
+  "@itemsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteItemTitle": "Удалить {name}?",
+  "@deleteItemTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "enterEmailResetInstruction": "Введите email, привязанный к вашему аккаунту, и мы отправим вам инструкции по сбросу пароля.",
+  "hiGabriel": "Здравствуйте, Gabriel,",
+  "resetRequestReceived": "Мы получили запрос на сброс пароля для вашего аккаунта Shopin.",
+  "ifYouDidntInitiate": "Если вы не отправляли этот запрос, пожалуйста, напишите ",
+  "andLetUsKnow": " и сообщите нам немедленно.",
+  "reviewsCount": "{count} отзывов",
+  "@reviewsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewsTitle": "Отзывы ({count})",
+  "@reviewsTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewLeftOn": "{date}",
+  "@reviewLeftOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "dontHaveAccount": "Нет аккаунта? ",
+  "alreadyHaveAccount": "Уже есть аккаунт? "
+}
