@@ -214,9 +214,15 @@ class CheckoutSummaryScreen extends StatelessWidget {
                                   borderRadius: BorderRadius.circular(16),
                                 ),
                                 padding: const EdgeInsets.all(12),
-                                child: Image.asset(
+                                child: Image.network(
                                   product.image,
                                   fit: BoxFit.contain,
+                                  errorBuilder:
+                                      (context, error, stackTrace) => Icon(
+                                    Icons.image_not_supported_outlined,
+                                    color: Colors.grey[400],
+                                    size: 24,
+                                  ),
                                 ),
                               );
                             }).toList(),

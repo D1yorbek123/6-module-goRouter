@@ -8,19 +8,9 @@ class CartManager extends ChangeNotifier {
     return instance;
   }
 
-  CartManager._internal() {
-    try {
-      final chair = Product.all.firstWhere((p) => p.name == 'Orange Chair');
-      final backpack = Product.all.firstWhere((p) => p.name == 'Rains Backpack Pacific');
-      final lamp = Product.all.firstWhere((p) => p.name == 'Camber Table Lamp');
-      
-      _items[backpack] = 1;
-      _items[lamp] = 1;
-      _items[chair] = 1;
-    } catch (_) {
-      
-    }
-  }
+  // Mahsulotlar endi fakestoreapi.com dan yuklanadi, shu bois savat
+  // bo'sh holatda boshlanadi.
+  CartManager._internal();
 
   final Map<Product, int> _items = {};
 

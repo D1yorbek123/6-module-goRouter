@@ -9,19 +9,12 @@ class ProductDetailScreen extends StatelessWidget {
   final Product product;
   const ProductDetailScreen({super.key, required this.product});
 
-  String _categoryLabel(AppLocalizations l10n, String category) {
-    switch (category) {
-      case 'New':
-        return l10n.categoryNew;
-      case 'Furniture':
-        return l10n.furniture;
-      case 'Electronic':
-        return l10n.electronic;
-      case 'Fashion':
-        return l10n.fashion;
-      default:
-        return category;
-    }
+  /// API kategoriya nomini ("men's clothing") chiroyli ko'rinishga keltiradi.
+  String _prettyCategory(String category) {
+    return category
+        .split(' ')
+        .map((w) => w.isEmpty ? w : '${w[0].toUpperCase()}${w.substring(1)}')
+        .join(' ');
   }
 
   @override
@@ -80,11 +73,26 @@ class ProductDetailScreen extends StatelessWidget {
                               shape: BoxShape.circle,
                             ),
                           ),
-                          Image.asset(
+                          Image.network(
                             product.image,
                             width: 150,
                             height: 150,
                             fit: BoxFit.contain,
+                            loadingBuilder: (context, child, progress) {
+                              if (progress == null) return child;
+                              return const SizedBox(
+                                width: 150,
+                                height: 150,
+                                child: Center(
+                                  child: CircularProgressIndicator(),
+                                ),
+                              );
+                            },
+                            errorBuilder: (context, error, stackTrace) => Icon(
+                              Icons.image_not_supported_outlined,
+                              size: 64,
+                              color: Colors.grey[400],
+                            ),
                           ),
                           Positioned(
                             top: 10,
@@ -125,7 +133,7 @@ class ProductDetailScreen extends StatelessWidget {
                     const SizedBox(height: 32),
                     Center(
                       child: Text(
-                        _categoryLabel(l10n, product.category),
+                        _prettyCategory(product.category),
                         style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.w500,

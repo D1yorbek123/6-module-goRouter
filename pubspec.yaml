@@ -38,6 +38,12 @@ dependencies:
   # Deklarativ, URL asosidagi navigatsiya kutubxonasi
   go_router: ^14.6.2
 
+  # Networking: fakestoreapi.com bilan ishlash uchun
+  http: ^1.2.2
+
+  # State management (Platzi Store darsidagidek Provider pattern)
+  provider: ^6.1.2
+
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
