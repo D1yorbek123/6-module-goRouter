@@ -1,7 +1,8 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../l10n/app_localizations.dart';
 import '../router/app_router.dart';
+import '../services/api_service.dart';
 import '../widgets/language_button.dart';
 
 class SignInScreen extends StatefulWidget {
@@ -15,7 +16,9 @@ class _SignInScreenState extends State<SignInScreen> {
   final _formKey = GlobalKey<FormState>();
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
+  final _apiService = ApiService();
   bool _obscurePassword = true;
+  bool _isLoading = false;
 
   @override
   void dispose() {
@@ -24,9 +27,17 @@ class _SignInScreenState extends State<SignInScreen> {
     super.dispose();
   }
 
-  void _handleSignIn() {
-    if (_formKey.currentState!.validate()) {
-      
+  Future<void> _handleSignIn() async {
+    if (!_formKey.currentState!.validate() || _isLoading) return;
+
+    setState(() => _isLoading = true);
+    try {
+      await _apiService.login(
+        emailOrUsername: _emailController.text,
+        password: _passwordController.text,
+      );
+
+      if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Row(
@@ -44,8 +55,31 @@ class _SignInScreenState extends State<SignInScreen> {
         ),
       );
 
-      
       context.go(AppRoutes.products);
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Row(
+            children: [
+              const Icon(Icons.error_outline, color: Colors.white),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(e.toString().replaceFirst('Exception: ', '')),
+              ),
+            ],
+          ),
+          backgroundColor: Colors.redAccent,
+          behavior: SnackBarBehavior.floating,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(10),
+          ),
+        ),
+      );
+    } finally {
+      if (mounted) {
+        setState(() => _isLoading = false);
+      }
     }
   }
 
@@ -87,7 +121,6 @@ class _SignInScreenState extends State<SignInScreen> {
                           ),
                           const SizedBox(height: 50),
 
-                          
                           Text(
                             l10n.email,
                             style: const TextStyle(
@@ -154,7 +187,6 @@ class _SignInScreenState extends State<SignInScreen> {
                           ),
                           const SizedBox(height: 36),
 
-                          
                           Text(
                             l10n.password,
                             style: const TextStyle(
@@ -235,12 +267,11 @@ class _SignInScreenState extends State<SignInScreen> {
                           ),
                           const SizedBox(height: 48),
 
-                          
                           SizedBox(
                             width: double.infinity,
                             height: 56,
                             child: ElevatedButton(
-                              onPressed: _handleSignIn,
+                              onPressed: _isLoading ? null : _handleSignIn,
                               style: ElevatedButton.styleFrom(
                                 backgroundColor: const Color(0xFF3D3D9E),
                                 foregroundColor: Colors.white,
@@ -249,18 +280,26 @@ class _SignInScreenState extends State<SignInScreen> {
                                 ),
                                 elevation: 0,
                               ),
-                              child: Text(
-                                l10n.signIn,
-                                style: const TextStyle(
-                                  fontSize: 18,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                              ),
+                              child: _isLoading
+                                  ? const SizedBox(
+                                      width: 22,
+                                      height: 22,
+                                      child: CircularProgressIndicator(
+                                        strokeWidth: 2.4,
+                                        color: Colors.white,
+                                      ),
+                                    )
+                                  : Text(
+                                      l10n.signIn,
+                                      style: const TextStyle(
+                                        fontSize: 18,
+                                        fontWeight: FontWeight.w600,
+                                      ),
+                                    ),
                             ),
                           ),
                           const SizedBox(height: 16),
 
-                          
                           SizedBox(
                             width: double.infinity,
                             height: 56,
@@ -290,7 +329,6 @@ class _SignInScreenState extends State<SignInScreen> {
                           ),
                           const SizedBox(height: 24),
 
-                          
                           Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
@@ -320,7 +358,6 @@ class _SignInScreenState extends State<SignInScreen> {
                           ),
                           const Spacer(),
 
-                          
                           Center(
                             child: Padding(
                               padding: const EdgeInsets.only(
@@ -355,4 +392,3 @@ class _SignInScreenState extends State<SignInScreen> {
     );
   }
 }
-

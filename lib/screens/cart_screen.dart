@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../l10n/app_localizations.dart';
 import '../models/product.dart';
@@ -23,7 +23,6 @@ class CartScreen extends StatelessWidget {
             return Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                
                 Padding(
                   padding: const EdgeInsets.only(left: 8, top: 8),
                   child: Row(
@@ -98,13 +97,14 @@ class CartScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 16),
 
-                
                 Expanded(
                   child: items.isEmpty
                       ? const _EmptyCartView()
                       : ListView.separated(
                           padding: const EdgeInsets.symmetric(
-                              horizontal: 24, vertical: 8),
+                            horizontal: 24,
+                            vertical: 8,
+                          ),
                           itemCount: items.length,
                           separatorBuilder: (context, index) =>
                               const SizedBox(height: 24),
@@ -119,7 +119,6 @@ class CartScreen extends StatelessWidget {
                         ),
                 ),
 
-                
                 if (items.isNotEmpty)
                   Padding(
                     padding: const EdgeInsets.all(24),
@@ -218,7 +217,9 @@ class CartScreen extends StatelessWidget {
                         style: OutlinedButton.styleFrom(
                           padding: const EdgeInsets.symmetric(vertical: 14),
                           side: const BorderSide(
-                              color: Color(0xFF3D3D9E), width: 1.5),
+                            color: Color(0xFF3D3D9E),
+                            width: 1.5,
+                          ),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(14),
                           ),
@@ -256,7 +257,7 @@ class CartScreen extends StatelessWidget {
                       ),
                     ),
                   ],
-                )
+                ),
               ],
             ),
           ),
@@ -270,17 +271,13 @@ class _CartItemRow extends StatelessWidget {
   final Product product;
   final int quantity;
 
-  const _CartItemRow({
-    required this.product,
-    required this.quantity,
-  });
+  const _CartItemRow({required this.product, required this.quantity});
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     return Row(
       children: [
-
         Container(
           width: 88,
           height: 88,
@@ -300,7 +297,7 @@ class _CartItemRow extends StatelessWidget {
           ),
         ),
         const SizedBox(width: 16),
-        
+
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -316,7 +313,6 @@ class _CartItemRow extends StatelessWidget {
               const SizedBox(height: 12),
               Row(
                 children: [
-                  
                   GestureDetector(
                     onTap: () async {
                       final displayTitle = product.name.length > 20
@@ -362,13 +358,16 @@ class _CartItemRow extends StatelessWidget {
                                             Navigator.of(context).pop(false),
                                         style: OutlinedButton.styleFrom(
                                           padding: const EdgeInsets.symmetric(
-                                              vertical: 14),
+                                            vertical: 14,
+                                          ),
                                           side: const BorderSide(
-                                              color: Color(0xFF3D3D9E),
-                                              width: 1.5),
+                                            color: Color(0xFF3D3D9E),
+                                            width: 1.5,
+                                          ),
                                           shape: RoundedRectangleBorder(
-                                            borderRadius:
-                                                BorderRadius.circular(14),
+                                            borderRadius: BorderRadius.circular(
+                                              14,
+                                            ),
                                           ),
                                         ),
                                         child: Text(
@@ -387,15 +386,18 @@ class _CartItemRow extends StatelessWidget {
                                         onPressed: () =>
                                             Navigator.of(context).pop(true),
                                         style: ElevatedButton.styleFrom(
-                                          backgroundColor:
-                                              const Color(0xFF3D3D9E),
+                                          backgroundColor: const Color(
+                                            0xFF3D3D9E,
+                                          ),
                                           foregroundColor: Colors.white,
                                           elevation: 0,
                                           padding: const EdgeInsets.symmetric(
-                                              vertical: 14),
+                                            vertical: 14,
+                                          ),
                                           shape: RoundedRectangleBorder(
-                                            borderRadius:
-                                                BorderRadius.circular(14),
+                                            borderRadius: BorderRadius.circular(
+                                              14,
+                                            ),
                                           ),
                                         ),
                                         child: Text(
@@ -408,7 +410,7 @@ class _CartItemRow extends StatelessWidget {
                                       ),
                                     ),
                                   ],
-                                )
+                                ),
                               ],
                             ),
                           ),
@@ -433,7 +435,7 @@ class _CartItemRow extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(width: 16),
-                  
+
                   Text(
                     '$quantity',
                     style: const TextStyle(
@@ -443,7 +445,7 @@ class _CartItemRow extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(width: 16),
-                  
+
                   GestureDetector(
                     onTap: () {
                       CartManager.instance.addItem(product);
@@ -463,7 +465,7 @@ class _CartItemRow extends StatelessWidget {
                     ),
                   ),
                   const Spacer(),
-                  
+
                   Text(
                     '\$${(product.price * quantity).toStringAsFixed(0)}',
                     style: const TextStyle(
@@ -511,10 +513,7 @@ class _EmptyCartView extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             l10n.lookingForIdeas,
-            style: TextStyle(
-              fontSize: 16,
-              color: Colors.grey[500],
-            ),
+            style: TextStyle(fontSize: 16, color: Colors.grey[500]),
           ),
           const SizedBox(height: 32),
           SizedBox(
@@ -522,7 +521,6 @@ class _EmptyCartView extends StatelessWidget {
             height: 56,
             child: ElevatedButton(
               onPressed: () {
-                // Bosh (asosiy) sahifaga qaytish.
                 context.go(AppRoutes.products);
               },
               style: ElevatedButton.styleFrom(
@@ -557,35 +555,46 @@ class _ShoppingCartPainter extends CustomPainter {
       ..strokeWidth = 2.0;
 
     final basketPath = Path()
-      ..moveTo(size.width * 0.25, size.height * 0.3) 
-      ..lineTo(size.width * 0.7, size.height * 0.3)  
-      ..lineTo(size.width * 0.62, size.height * 0.6) 
-      ..lineTo(size.width * 0.32, size.height * 0.6) 
+      ..moveTo(size.width * 0.25, size.height * 0.3)
+      ..lineTo(size.width * 0.7, size.height * 0.3)
+      ..lineTo(size.width * 0.62, size.height * 0.6)
+      ..lineTo(size.width * 0.32, size.height * 0.6)
       ..close();
     canvas.drawPath(basketPath, paint);
 
-    
-    canvas.drawLine(Offset(size.width * 0.35, size.height * 0.3),
-        Offset(size.width * 0.4, size.height * 0.6), paint);
-    canvas.drawLine(Offset(size.width * 0.48, size.height * 0.3),
-        Offset(size.width * 0.48, size.height * 0.6), paint);
-    canvas.drawLine(Offset(size.width * 0.58, size.height * 0.3),
-        Offset(size.width * 0.55, size.height * 0.6), paint);
+    canvas.drawLine(
+      Offset(size.width * 0.35, size.height * 0.3),
+      Offset(size.width * 0.4, size.height * 0.6),
+      paint,
+    );
+    canvas.drawLine(
+      Offset(size.width * 0.48, size.height * 0.3),
+      Offset(size.width * 0.48, size.height * 0.6),
+      paint,
+    );
+    canvas.drawLine(
+      Offset(size.width * 0.58, size.height * 0.3),
+      Offset(size.width * 0.55, size.height * 0.6),
+      paint,
+    );
 
-    
-    canvas.drawLine(Offset(size.width * 0.27, size.height * 0.4),
-        Offset(size.width * 0.68, size.height * 0.4), paint);
-    canvas.drawLine(Offset(size.width * 0.3, size.height * 0.5),
-        Offset(size.width * 0.64, size.height * 0.5), paint);
+    canvas.drawLine(
+      Offset(size.width * 0.27, size.height * 0.4),
+      Offset(size.width * 0.68, size.height * 0.4),
+      paint,
+    );
+    canvas.drawLine(
+      Offset(size.width * 0.3, size.height * 0.5),
+      Offset(size.width * 0.64, size.height * 0.5),
+      paint,
+    );
 
-    
     final handlePath = Path()
       ..moveTo(size.width * 0.25, size.height * 0.3)
       ..lineTo(size.width * 0.18, size.height * 0.25)
       ..lineTo(size.width * 0.12, size.height * 0.25);
     canvas.drawPath(handlePath, paint);
 
-    
     final legsPath = Path()
       ..moveTo(size.width * 0.32, size.height * 0.6)
       ..lineTo(size.width * 0.35, size.height * 0.75)
@@ -594,27 +603,37 @@ class _ShoppingCartPainter extends CustomPainter {
       ..lineTo(size.width * 0.62, size.height * 0.75);
     canvas.drawPath(legsPath, paint);
 
-    
     final wheelPaint = Paint()
       ..color = Colors.grey[700]!
       ..style = PaintingStyle.fill;
 
     canvas.drawCircle(
-        Offset(size.width * 0.35, size.height * 0.78), 5.0, wheelPaint);
+      Offset(size.width * 0.35, size.height * 0.78),
+      5.0,
+      wheelPaint,
+    );
     canvas.drawCircle(
-        Offset(size.width * 0.62, size.height * 0.78), 5.0, wheelPaint);
+      Offset(size.width * 0.62, size.height * 0.78),
+      5.0,
+      wheelPaint,
+    );
 
     final wheelOutline = Paint()
       ..color = Colors.grey[400]!
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1.5;
     canvas.drawCircle(
-        Offset(size.width * 0.35, size.height * 0.78), 5.0, wheelOutline);
+      Offset(size.width * 0.35, size.height * 0.78),
+      5.0,
+      wheelOutline,
+    );
     canvas.drawCircle(
-        Offset(size.width * 0.62, size.height * 0.78), 5.0, wheelOutline);
+      Offset(size.width * 0.62, size.height * 0.78),
+      5.0,
+      wheelOutline,
+    );
   }
 
   @override
   bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
-

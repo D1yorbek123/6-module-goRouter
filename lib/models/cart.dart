@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'product.dart';
 
 class CartManager extends ChangeNotifier {
@@ -8,8 +8,6 @@ class CartManager extends ChangeNotifier {
     return instance;
   }
 
-  // Mahsulotlar endi fakestoreapi.com dan yuklanadi, shu bois savat
-  // bo'sh holatda boshlanadi.
   CartManager._internal();
 
   final Map<Product, int> _items = {};
@@ -24,7 +22,7 @@ class CartManager extends ChangeNotifier {
         break;
       }
     }
-    
+
     if (existingKey != null) {
       _items[existingKey] = _items[existingKey]! + 1;
     } else {
@@ -88,4 +86,3 @@ class CartManager extends ChangeNotifier {
     return count;
   }
 }
-

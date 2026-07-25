@@ -1,12 +1,7 @@
-// ignore: unused_import
-import 'package:intl/intl.dart' as intl;
 import 'app_localizations.dart';
 
-// ignore_for_file: type=lint
-
-/// The translations for Russian (`ru`).
 class AppLocalizationsRu extends AppLocalizations {
-  AppLocalizationsRu([String locale = 'ru']) : super(locale);
+  AppLocalizationsRu([super.locale = 'ru']);
 
   @override
   String get appTitle => 'ShopIn';
@@ -160,7 +155,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String deleteItemConfirm(String name) {
-    return 'Вы уверены, что хотите удалить \"$name\" из корзины?';
+    return 'Вы уверены, что хотите удалить "$name" из корзины?';
   }
 
   @override
@@ -344,7 +339,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String reviewLeftOn(String date) {
-    return '$date';
+    return date;
   }
 
   @override

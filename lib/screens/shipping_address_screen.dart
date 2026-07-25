@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../l10n/app_localizations.dart';
 import '../models/checkout_manager.dart';
@@ -42,7 +42,9 @@ class _ShippingAddressScreenState extends State<ShippingAddressScreen> {
         _postcodeController.text.isEmpty ||
         _streetController.text.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(AppLocalizations.of(context)!.pleaseFillAllFields)),
+        SnackBar(
+          content: Text(AppLocalizations.of(context)!.pleaseFillAllFields),
+        ),
       );
       return;
     }
@@ -86,7 +88,6 @@ class _ShippingAddressScreenState extends State<ShippingAddressScreen> {
               ),
             ),
 
-            
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 24),
               child: Text(
@@ -100,7 +101,6 @@ class _ShippingAddressScreenState extends State<ShippingAddressScreen> {
             ),
             const SizedBox(height: 24),
 
-            
             Expanded(
               child: SingleChildScrollView(
                 padding: const EdgeInsets.symmetric(horizontal: 24),
@@ -147,7 +147,6 @@ class _ShippingAddressScreenState extends State<ShippingAddressScreen> {
               ),
             ),
 
-            
             Padding(
               padding: const EdgeInsets.all(24),
               child: SizedBox(
@@ -213,16 +212,10 @@ class _ShippingAddressScreenState extends State<ShippingAddressScreen> {
               minWidth: 24,
             ),
             enabledBorder: UnderlineInputBorder(
-              borderSide: BorderSide(
-                color: Colors.grey[300]!,
-                width: 1.0,
-              ),
+              borderSide: BorderSide(color: Colors.grey[300]!, width: 1.0),
             ),
             focusedBorder: const UnderlineInputBorder(
-              borderSide: BorderSide(
-                color: Color(0xFF3D3D9E),
-                width: 1.5,
-              ),
+              borderSide: BorderSide(color: Color(0xFF3D3D9E), width: 1.5),
             ),
           ),
         ),
@@ -230,4 +223,3 @@ class _ShippingAddressScreenState extends State<ShippingAddressScreen> {
     );
   }
 }
-

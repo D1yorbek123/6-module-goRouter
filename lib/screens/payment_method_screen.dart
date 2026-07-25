@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../l10n/app_localizations.dart';
 import '../models/checkout_manager.dart';
@@ -46,7 +46,9 @@ class _PaymentMethodScreenState extends State<PaymentMethodScreen> {
         _expiryController.text.isEmpty ||
         _cvcController.text.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(AppLocalizations.of(context)!.pleaseFillAllFields)),
+        SnackBar(
+          content: Text(AppLocalizations.of(context)!.pleaseFillAllFields),
+        ),
       );
       return;
     }
@@ -72,7 +74,6 @@ class _PaymentMethodScreenState extends State<PaymentMethodScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            
             Padding(
               padding: const EdgeInsets.only(left: 8, top: 8),
               child: TextButton.icon(
@@ -93,7 +94,6 @@ class _PaymentMethodScreenState extends State<PaymentMethodScreen> {
               ),
             ),
 
-            
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 24),
               child: Text(
@@ -107,14 +107,12 @@ class _PaymentMethodScreenState extends State<PaymentMethodScreen> {
             ),
             const SizedBox(height: 24),
 
-            
             Expanded(
               child: SingleChildScrollView(
                 padding: const EdgeInsets.symmetric(horizontal: 24),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    
                     Row(
                       children: [
                         Expanded(
@@ -187,8 +185,9 @@ class _PaymentMethodScreenState extends State<PaymentMethodScreen> {
                                         width: 20,
                                         height: 20,
                                         decoration: BoxDecoration(
-                                          color: const Color(0xFFF79E1B)
-                                              .withValues(alpha: 0.85),
+                                          color: const Color(
+                                            0xFFF79E1B,
+                                          ).withValues(alpha: 0.85),
                                           shape: BoxShape.circle,
                                         ),
                                       ),
@@ -223,7 +222,6 @@ class _PaymentMethodScreenState extends State<PaymentMethodScreen> {
                     ),
                     const SizedBox(height: 32),
 
-                    
                     _buildInputField(
                       label: l10n.name,
                       controller: _nameController,
@@ -247,7 +245,6 @@ class _PaymentMethodScreenState extends State<PaymentMethodScreen> {
                     ),
                     const SizedBox(height: 32),
 
-                    
                     GestureDetector(
                       onTap: () {
                         setState(() {
@@ -298,7 +295,6 @@ class _PaymentMethodScreenState extends State<PaymentMethodScreen> {
               ),
             ),
 
-            
             Padding(
               padding: const EdgeInsets.all(24),
               child: SizedBox(
@@ -355,7 +351,7 @@ class _PaymentMethodScreenState extends State<PaymentMethodScreen> {
                     color: const Color(0xFF3D3D9E).withValues(alpha: 0.3),
                     blurRadius: 8,
                     offset: const Offset(0, 4),
-                  )
+                  ),
                 ]
               : null,
         ),
@@ -394,16 +390,10 @@ class _PaymentMethodScreenState extends State<PaymentMethodScreen> {
             isDense: true,
             contentPadding: const EdgeInsets.symmetric(vertical: 8),
             enabledBorder: UnderlineInputBorder(
-              borderSide: BorderSide(
-                color: Colors.grey[300]!,
-                width: 1.0,
-              ),
+              borderSide: BorderSide(color: Colors.grey[300]!, width: 1.0),
             ),
             focusedBorder: const UnderlineInputBorder(
-              borderSide: BorderSide(
-                color: Color(0xFF3D3D9E),
-                width: 1.5,
-              ),
+              borderSide: BorderSide(color: Color(0xFF3D3D9E), width: 1.5),
             ),
           ),
         ),
@@ -411,4 +401,3 @@ class _PaymentMethodScreenState extends State<PaymentMethodScreen> {
     );
   }
 }
-

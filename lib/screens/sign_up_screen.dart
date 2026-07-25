@@ -1,7 +1,8 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../l10n/app_localizations.dart';
 import '../router/app_router.dart';
+import '../services/api_service.dart';
 
 class SignUpScreen extends StatefulWidget {
   const SignUpScreen({super.key});
@@ -16,8 +17,10 @@ class _SignUpScreenState extends State<SignUpScreen> {
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
   final _confirmPasswordController = TextEditingController();
+  final _apiService = ApiService();
   bool _obscurePassword = true;
   bool _obscureConfirmPassword = true;
+  bool _isLoading = false;
 
   @override
   void dispose() {
@@ -28,9 +31,18 @@ class _SignUpScreenState extends State<SignUpScreen> {
     super.dispose();
   }
 
-  void _handleSignUp() {
-    if (_formKey.currentState!.validate()) {
-      
+  Future<void> _handleSignUp() async {
+    if (!_formKey.currentState!.validate() || _isLoading) return;
+
+    setState(() => _isLoading = true);
+    try {
+      await _apiService.createUser(
+        fullName: _nameController.text,
+        email: _emailController.text,
+        password: _passwordController.text,
+      );
+
+      if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Row(
@@ -48,8 +60,31 @@ class _SignUpScreenState extends State<SignUpScreen> {
         ),
       );
 
-      
       context.go(AppRoutes.signUpSuccess);
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Row(
+            children: [
+              const Icon(Icons.error_outline, color: Colors.white),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(e.toString().replaceFirst('Exception: ', '')),
+              ),
+            ],
+          ),
+          backgroundColor: Colors.redAccent,
+          behavior: SnackBarBehavior.floating,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(10),
+          ),
+        ),
+      );
+    } finally {
+      if (mounted) {
+        setState(() => _isLoading = false);
+      }
     }
   }
 
@@ -64,9 +99,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
             return SingleChildScrollView(
               physics: const ClampingScrollPhysics(),
               child: ConstrainedBox(
-                constraints: BoxConstraints(
-                  minHeight: constraints.maxHeight,
-                ),
+                constraints: BoxConstraints(minHeight: constraints.maxHeight),
                 child: IntrinsicHeight(
                   child: Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 32.0),
@@ -76,7 +109,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           const SizedBox(height: 50),
-                          
+
                           Text(
                             l10n.signUp,
                             style: const TextStyle(
@@ -88,7 +121,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
                           ),
                           const SizedBox(height: 40),
 
-                          
                           Text(
                             l10n.name,
                             style: const TextStyle(
@@ -105,28 +137,44 @@ class _SignUpScreenState extends State<SignUpScreen> {
                               fontWeight: FontWeight.w500,
                             ),
                             decoration: InputDecoration(
-                              contentPadding: const EdgeInsets.symmetric(vertical: 8),
+                              contentPadding: const EdgeInsets.symmetric(
+                                vertical: 8,
+                              ),
                               hintText: l10n.enterFullName,
                               hintStyle: TextStyle(
-                                color: const Color(0xFF2D2D7F).withValues(alpha: 0.4),
+                                color: const Color(
+                                  0xFF2D2D7F,
+                                ).withValues(alpha: 0.4),
                                 fontSize: 15,
                               ),
                               enabledBorder: const UnderlineInputBorder(
-                                borderSide: BorderSide(color: Color(0xFFD4C3B7), width: 1.5),
+                                borderSide: BorderSide(
+                                  color: Color(0xFFD4C3B7),
+                                  width: 1.5,
+                                ),
                               ),
                               focusedBorder: const UnderlineInputBorder(
-                                borderSide: BorderSide(color: Color(0xFF2D2D7F), width: 2.0),
+                                borderSide: BorderSide(
+                                  color: Color(0xFF2D2D7F),
+                                  width: 2.0,
+                                ),
                               ),
                               errorBorder: const UnderlineInputBorder(
-                                borderSide: BorderSide(color: Colors.redAccent, width: 1.5),
+                                borderSide: BorderSide(
+                                  color: Colors.redAccent,
+                                  width: 1.5,
+                                ),
                               ),
                               focusedErrorBorder: const UnderlineInputBorder(
-                                borderSide: BorderSide(color: Colors.redAccent, width: 2.0),
+                                borderSide: BorderSide(
+                                  color: Colors.redAccent,
+                                  width: 2.0,
+                                ),
                               ),
                             ),
                             validator: (value) {
                               if (value == null || value.trim().isEmpty) {
-                                  return l10n.pleaseEnterName;
+                                return l10n.pleaseEnterName;
                               }
                               if (value.trim().length < 2) {
                                 return l10n.nameMinLength;
@@ -136,7 +184,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
                           ),
                           const SizedBox(height: 28),
 
-                          
                           Text(
                             l10n.email,
                             style: const TextStyle(
@@ -154,23 +201,39 @@ class _SignUpScreenState extends State<SignUpScreen> {
                               fontWeight: FontWeight.w500,
                             ),
                             decoration: InputDecoration(
-                              contentPadding: const EdgeInsets.symmetric(vertical: 8),
+                              contentPadding: const EdgeInsets.symmetric(
+                                vertical: 8,
+                              ),
                               hintText: l10n.enterEmailAddress,
                               hintStyle: TextStyle(
-                                color: const Color(0xFF2D2D7F).withValues(alpha: 0.4),
+                                color: const Color(
+                                  0xFF2D2D7F,
+                                ).withValues(alpha: 0.4),
                                 fontSize: 15,
                               ),
                               enabledBorder: const UnderlineInputBorder(
-                                borderSide: BorderSide(color: Color(0xFFD4C3B7), width: 1.5),
+                                borderSide: BorderSide(
+                                  color: Color(0xFFD4C3B7),
+                                  width: 1.5,
+                                ),
                               ),
                               focusedBorder: const UnderlineInputBorder(
-                                borderSide: BorderSide(color: Color(0xFF2D2D7F), width: 2.0),
+                                borderSide: BorderSide(
+                                  color: Color(0xFF2D2D7F),
+                                  width: 2.0,
+                                ),
                               ),
                               errorBorder: const UnderlineInputBorder(
-                                borderSide: BorderSide(color: Colors.redAccent, width: 1.5),
+                                borderSide: BorderSide(
+                                  color: Colors.redAccent,
+                                  width: 1.5,
+                                ),
                               ),
                               focusedErrorBorder: const UnderlineInputBorder(
-                                borderSide: BorderSide(color: Colors.redAccent, width: 2.0),
+                                borderSide: BorderSide(
+                                  color: Colors.redAccent,
+                                  width: 2.0,
+                                ),
                               ),
                             ),
                             validator: (value) {
@@ -178,7 +241,8 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                 return l10n.pleaseEnterEmail;
                               }
                               final trimmed = value.trim();
-                              if (!trimmed.contains('@') || !trimmed.contains('.')) {
+                              if (!trimmed.contains('@') ||
+                                  !trimmed.contains('.')) {
                                 return l10n.pleaseEnterValidEmail;
                               }
                               return null;
@@ -186,7 +250,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
                           ),
                           const SizedBox(height: 28),
 
-                          
                           Text(
                             l10n.password,
                             style: const TextStyle(
@@ -204,16 +267,24 @@ class _SignUpScreenState extends State<SignUpScreen> {
                               fontWeight: FontWeight.w500,
                             ),
                             decoration: InputDecoration(
-                              contentPadding: const EdgeInsets.symmetric(vertical: 8),
+                              contentPadding: const EdgeInsets.symmetric(
+                                vertical: 8,
+                              ),
                               hintText: l10n.createPassword,
                               hintStyle: TextStyle(
-                                color: const Color(0xFF2D2D7F).withValues(alpha: 0.4),
+                                color: const Color(
+                                  0xFF2D2D7F,
+                                ).withValues(alpha: 0.4),
                                 fontSize: 15,
                               ),
                               suffixIcon: IconButton(
                                 icon: Icon(
-                                  _obscurePassword ? Icons.visibility_off_outlined : Icons.visibility_outlined,
-                                  color: const Color(0xFF2D2D7F).withValues(alpha: 0.6),
+                                  _obscurePassword
+                                      ? Icons.visibility_off_outlined
+                                      : Icons.visibility_outlined,
+                                  color: const Color(
+                                    0xFF2D2D7F,
+                                  ).withValues(alpha: 0.6),
                                   size: 22,
                                 ),
                                 onPressed: () {
@@ -223,16 +294,28 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                 },
                               ),
                               enabledBorder: const UnderlineInputBorder(
-                                borderSide: BorderSide(color: Color(0xFFD4C3B7), width: 1.5),
+                                borderSide: BorderSide(
+                                  color: Color(0xFFD4C3B7),
+                                  width: 1.5,
+                                ),
                               ),
                               focusedBorder: const UnderlineInputBorder(
-                                borderSide: BorderSide(color: Color(0xFF2D2D7F), width: 2.0),
+                                borderSide: BorderSide(
+                                  color: Color(0xFF2D2D7F),
+                                  width: 2.0,
+                                ),
                               ),
                               errorBorder: const UnderlineInputBorder(
-                                borderSide: BorderSide(color: Colors.redAccent, width: 1.5),
+                                borderSide: BorderSide(
+                                  color: Colors.redAccent,
+                                  width: 1.5,
+                                ),
                               ),
                               focusedErrorBorder: const UnderlineInputBorder(
-                                borderSide: BorderSide(color: Colors.redAccent, width: 2.0),
+                                borderSide: BorderSide(
+                                  color: Colors.redAccent,
+                                  width: 2.0,
+                                ),
                               ),
                             ),
                             validator: (value) {
@@ -247,7 +330,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
                           ),
                           const SizedBox(height: 28),
 
-                          
                           Text(
                             l10n.confirmPasswordLabel,
                             style: const TextStyle(
@@ -265,35 +347,56 @@ class _SignUpScreenState extends State<SignUpScreen> {
                               fontWeight: FontWeight.w500,
                             ),
                             decoration: InputDecoration(
-                              contentPadding: const EdgeInsets.symmetric(vertical: 8),
+                              contentPadding: const EdgeInsets.symmetric(
+                                vertical: 8,
+                              ),
                               hintText: l10n.confirmYourPassword,
                               hintStyle: TextStyle(
-                                color: const Color(0xFF2D2D7F).withValues(alpha: 0.4),
+                                color: const Color(
+                                  0xFF2D2D7F,
+                                ).withValues(alpha: 0.4),
                                 fontSize: 15,
                               ),
                               suffixIcon: IconButton(
                                 icon: Icon(
-                                  _obscureConfirmPassword ? Icons.visibility_off_outlined : Icons.visibility_outlined,
-                                  color: const Color(0xFF2D2D7F).withValues(alpha: 0.6),
+                                  _obscureConfirmPassword
+                                      ? Icons.visibility_off_outlined
+                                      : Icons.visibility_outlined,
+                                  color: const Color(
+                                    0xFF2D2D7F,
+                                  ).withValues(alpha: 0.6),
                                   size: 22,
                                 ),
                                 onPressed: () {
                                   setState(() {
-                                    _obscureConfirmPassword = !_obscureConfirmPassword;
+                                    _obscureConfirmPassword =
+                                        !_obscureConfirmPassword;
                                   });
                                 },
                               ),
                               enabledBorder: const UnderlineInputBorder(
-                                borderSide: BorderSide(color: Color(0xFFD4C3B7), width: 1.5),
+                                borderSide: BorderSide(
+                                  color: Color(0xFFD4C3B7),
+                                  width: 1.5,
+                                ),
                               ),
                               focusedBorder: const UnderlineInputBorder(
-                                borderSide: BorderSide(color: Color(0xFF2D2D7F), width: 2.0),
+                                borderSide: BorderSide(
+                                  color: Color(0xFF2D2D7F),
+                                  width: 2.0,
+                                ),
                               ),
                               errorBorder: const UnderlineInputBorder(
-                                borderSide: BorderSide(color: Colors.redAccent, width: 1.5),
+                                borderSide: BorderSide(
+                                  color: Colors.redAccent,
+                                  width: 1.5,
+                                ),
                               ),
                               focusedErrorBorder: const UnderlineInputBorder(
-                                borderSide: BorderSide(color: Colors.redAccent, width: 2.0),
+                                borderSide: BorderSide(
+                                  color: Colors.redAccent,
+                                  width: 2.0,
+                                ),
                               ),
                             ),
                             validator: (value) {
@@ -308,12 +411,11 @@ class _SignUpScreenState extends State<SignUpScreen> {
                           ),
                           const SizedBox(height: 48),
 
-                          
                           SizedBox(
                             width: double.infinity,
                             height: 56,
                             child: ElevatedButton(
-                              onPressed: _handleSignUp,
+                              onPressed: _isLoading ? null : _handleSignUp,
                               style: ElevatedButton.styleFrom(
                                 backgroundColor: const Color(0xFF3D3D9E),
                                 foregroundColor: Colors.white,
@@ -322,18 +424,26 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                 ),
                                 elevation: 0,
                               ),
-                              child: Text(
-                                l10n.signUp,
-                                style: const TextStyle(
-                                  fontSize: 18,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                              ),
+                              child: _isLoading
+                                  ? const SizedBox(
+                                      width: 22,
+                                      height: 22,
+                                      child: CircularProgressIndicator(
+                                        strokeWidth: 2.4,
+                                        color: Colors.white,
+                                      ),
+                                    )
+                                  : Text(
+                                      l10n.signUp,
+                                      style: const TextStyle(
+                                        fontSize: 18,
+                                        fontWeight: FontWeight.w600,
+                                      ),
+                                    ),
                             ),
                           ),
                           const SizedBox(height: 24),
 
-                          
                           Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
@@ -341,13 +451,13 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                 l10n.alreadyHaveAccount,
                                 style: TextStyle(
                                   fontSize: 15,
-                                  color: const Color(0xFF2D2D7F).withValues(alpha: 0.8),
+                                  color: const Color(
+                                    0xFF2D2D7F,
+                                  ).withValues(alpha: 0.8),
                                 ),
                               ),
                               GestureDetector(
                                 onTap: () {
-
-
                                   if (context.canPop()) {
                                     context.pop();
                                   } else {
@@ -379,4 +489,3 @@ class _SignUpScreenState extends State<SignUpScreen> {
     );
   }
 }
-

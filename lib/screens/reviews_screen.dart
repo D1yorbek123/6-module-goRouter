@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../l10n/app_localizations.dart';
 import '../models/review.dart';
@@ -50,12 +50,13 @@ class ReviewsScreen extends StatelessWidget {
             const SizedBox(height: 16),
             Expanded(
               child: ListView.separated(
-                padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
-                itemCount: reviews.length,
-                separatorBuilder: (_, _) => const Divider(
-                  height: 32,
-                  color: Color(0xFFF0F0F0),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 24,
+                  vertical: 8,
                 ),
+                itemCount: reviews.length,
+                separatorBuilder: (_, _) =>
+                    const Divider(height: 32, color: Color(0xFFF0F0F0)),
                 itemBuilder: (context, index) {
                   final review = reviews[index];
                   return _ReviewItem(review: review);
@@ -118,10 +119,7 @@ class _ReviewItem extends StatelessWidget {
                       const SizedBox(width: 8),
                       Text(
                         AppLocalizations.of(context)!.reviewLeftOn(review.date),
-                        style: TextStyle(
-                          fontSize: 12,
-                          color: Colors.grey[500],
-                        ),
+                        style: TextStyle(fontSize: 12, color: Colors.grey[500]),
                       ),
                     ],
                   ),
@@ -142,14 +140,9 @@ class _ReviewItem extends StatelessWidget {
         const SizedBox(height: 6),
         Text(
           review.description,
-          style: TextStyle(
-            fontSize: 14,
-            color: Colors.grey[600],
-            height: 1.5,
-          ),
+          style: TextStyle(fontSize: 14, color: Colors.grey[600], height: 1.5),
         ),
       ],
     );
   }
 }
-

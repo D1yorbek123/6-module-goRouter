@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../l10n/app_localizations.dart';
 import '../router/app_router.dart';
@@ -22,7 +22,10 @@ class MockEmailScreen extends StatelessWidget {
         ),
         actions: [
           IconButton(
-            icon: const Icon(Icons.move_to_inbox_outlined, color: Colors.black54),
+            icon: const Icon(
+              Icons.move_to_inbox_outlined,
+              color: Colors.black54,
+            ),
             onPressed: () {},
           ),
           IconButton(
@@ -45,7 +48,6 @@ class MockEmailScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              
               Row(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
@@ -58,16 +60,15 @@ class MockEmailScreen extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(width: 8),
-                  
-                  Icon(
-                    Icons.play_arrow,
-                    color: Colors.amber[700],
-                    size: 16,
-                  ),
+
+                  Icon(Icons.play_arrow, color: Colors.amber[700], size: 16),
                   const SizedBox(width: 6),
-                  
+
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 6,
+                      vertical: 2,
+                    ),
                     decoration: BoxDecoration(
                       color: Colors.grey[200],
                       borderRadius: BorderRadius.circular(4),
@@ -90,10 +91,8 @@ class MockEmailScreen extends StatelessWidget {
               ),
               const SizedBox(height: 16),
 
-              
               Row(
                 children: [
-                  
                   CircleAvatar(
                     radius: 20,
                     backgroundColor: const Color(0xFFEF6C4A),
@@ -107,7 +106,7 @@ class MockEmailScreen extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(width: 12),
-                  
+
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -166,7 +165,6 @@ class MockEmailScreen extends StatelessWidget {
               ),
               const SizedBox(height: 48),
 
-              
               Text(
                 l10n.resetPasswordEmailTitle,
                 style: const TextStyle(
@@ -210,10 +208,7 @@ class MockEmailScreen extends StatelessWidget {
 
               Text(
                 l10n.linkExpire,
-                style: const TextStyle(
-                  fontSize: 16,
-                  color: Color(0xFF2D2D7F),
-                ),
+                style: const TextStyle(fontSize: 16, color: Color(0xFF2D2D7F)),
               ),
               Row(
                 children: [
@@ -261,7 +256,6 @@ class MockEmailScreen extends StatelessWidget {
               ),
               const SizedBox(height: 48),
 
-              
               SizedBox(
                 height: 48,
                 child: ElevatedButton(
@@ -294,4 +288,3 @@ class MockEmailScreen extends StatelessWidget {
     );
   }
 }
-

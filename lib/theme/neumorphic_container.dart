@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 
 class NeumorphicContainer extends StatelessWidget {
   final Widget child;
@@ -46,4 +46,3 @@ class NeumorphicContainer extends StatelessWidget {
     );
   }
 }
-

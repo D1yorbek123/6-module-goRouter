@@ -5,11 +5,6 @@ import '../models/product.dart';
 import '../providers/home_provider.dart';
 import '../router/app_router.dart';
 
-/// Mahsulotlar bo'yicha qidiruv delegatasi.
-///
-/// Platzi Store darsidagidek `SearchDelegate`dan meros olib, o'zimizga mos
-/// qidiruv sahifasini hosil qilamiz. Ma'lumot [HomeProvider] orqali
-/// fakestoreapi'dan olinadi va nom bo'yicha filtrlanadi.
 class ProductSearchDelegate extends SearchDelegate<Product?> {
   ProductSearchDelegate(this._provider);
 
@@ -19,10 +14,7 @@ class ProductSearchDelegate extends SearchDelegate<Product?> {
   List<Widget> buildActions(BuildContext context) {
     return [
       if (query.isNotEmpty)
-        IconButton(
-          icon: const Icon(Icons.clear),
-          onPressed: () => query = '',
-        ),
+        IconButton(icon: const Icon(Icons.clear), onPressed: () => query = ''),
     ];
   }
 
@@ -71,10 +63,8 @@ class ProductSearchDelegate extends SearchDelegate<Product?> {
                 child: Image.network(
                   product.image,
                   fit: BoxFit.contain,
-                  errorBuilder: (context, error, stack) => const Icon(
-                    Icons.image_not_supported_outlined,
-                    size: 20,
-                  ),
+                  errorBuilder: (context, error, stack) =>
+                      const Icon(Icons.image_not_supported_outlined, size: 20),
                 ),
               ),
               title: Text(
@@ -84,7 +74,6 @@ class ProductSearchDelegate extends SearchDelegate<Product?> {
               ),
               subtitle: Text('\$${product.price.toStringAsFixed(2)}'),
               onTap: () {
-                // buildResults'dagi element tanlansa mos ProductScreen ochiladi.
                 close(context, product);
                 context.push(AppRoutes.productDetail, extra: product);
               },

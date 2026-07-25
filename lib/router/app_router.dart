@@ -21,16 +21,9 @@ import '../screens/payment_method_screen.dart';
 import '../screens/checkout_screen.dart';
 import '../screens/congratulations_screen.dart';
 
-/// Loyihadagi barcha marshrut (path) va nomlar (name) shu sinfda e'lon
-/// qilinadi. Bu navigatsiyani tizimli boshqarishga yordam beradi.
-///
-/// Diqqat: birinchi (ildiz) sahifalarning path'i "/" bilan boshlanadi,
-/// ichki (nested) sahifalarnikida esa "/" ishlatilmaydi.
 abstract final class AppRoutes {
-  // Ilova ochilganda ko'rsatiladigan dastlabki joylashuv.
   static const String initialLocation = splash;
 
-  // --- Paths ---
   static const String splash = '/';
   static const String signIn = '/signin';
   static const String signUp = '/signup';
@@ -43,7 +36,7 @@ abstract final class AppRoutes {
   static const String resetSuccess = '/reset-success';
 
   static const String products = '/products';
-  // Ichki (nested) sahifalar uchun to'liq path'lar:
+
   static const String productDetail = '/products/detail';
   static const String reviews = '/products/detail/reviews';
 
@@ -54,7 +47,6 @@ abstract final class AppRoutes {
 
   static const String congratulations = '/congratulations';
 
-  // --- Names (unique bo'lishi shart) ---
   static const String splashName = 'splash';
   static const String signInName = 'signin';
   static const String signUpName = 'signup';
@@ -75,12 +67,10 @@ abstract final class AppRoutes {
   static const String congratulationsName = 'congratulations';
 }
 
-
 final GoRouter appRouter = GoRouter(
   initialLocation: AppRoutes.initialLocation,
   debugLogDiagnostics: true,
   routes: [
-    // --- Splash & Auth flow ---
     GoRoute(
       name: AppRoutes.splashName,
       path: AppRoutes.splash,
@@ -107,7 +97,6 @@ final GoRouter appRouter = GoRouter(
       builder: (context, state) => const FacebookLoginScreen(),
     ),
 
-    // --- Parolni tiklash flow ---
     GoRoute(
       name: AppRoutes.forgotPasswordName,
       path: AppRoutes.forgotPassword,
@@ -117,7 +106,6 @@ final GoRouter appRouter = GoRouter(
       name: AppRoutes.instructionsSentName,
       path: AppRoutes.instructionsSent,
       builder: (context, state) {
-        // email queryParameters orqali uzatiladi.
         final email = state.uri.queryParameters['email'] ?? '';
         return InstructionsSentScreen(email: email);
       },
@@ -141,7 +129,6 @@ final GoRouter appRouter = GoRouter(
       builder: (context, state) => const ResetSuccessScreen(),
     ),
 
-    // --- Products (nested navigation) ---
     GoRoute(
       name: AppRoutes.productsName,
       path: AppRoutes.products,
@@ -151,7 +138,6 @@ final GoRouter appRouter = GoRouter(
           name: AppRoutes.productDetailName,
           path: 'detail',
           builder: (context, state) {
-            // Product model obyekti extra orqali uzatiladi.
             final product = state.extra as Product;
             return ProductDetailScreen(product: product);
           },
@@ -170,7 +156,6 @@ final GoRouter appRouter = GoRouter(
       ],
     ),
 
-    // --- Cart & Checkout flow (nested navigation) ---
     GoRoute(
       name: AppRoutes.cartName,
       path: AppRoutes.cart,
@@ -204,9 +189,6 @@ final GoRouter appRouter = GoRouter(
       builder: (context, state) => const CongratulationsScreen(),
     ),
   ],
-  errorBuilder: (context, state) => Scaffold(
-    body: Center(
-      child: Text('Sahifa topilmadi: ${state.uri}'),
-    ),
-  ),
+  errorBuilder: (context, state) =>
+      Scaffold(body: Center(child: Text('Sahifa topilmadi: ${state.uri}'))),
 );

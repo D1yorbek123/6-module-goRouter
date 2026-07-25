@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../l10n/app_localizations.dart';
 import '../models/product.dart';
@@ -9,7 +9,6 @@ class ProductDetailScreen extends StatelessWidget {
   final Product product;
   const ProductDetailScreen({super.key, required this.product});
 
-  /// API kategoriya nomini ("men's clothing") chiroyli ko'rinishga keltiradi.
   String _prettyCategory(String category) {
     return category
         .split(' ')
@@ -158,7 +157,6 @@ class ProductDetailScreen extends StatelessWidget {
                           const SizedBox(width: 12),
                           GestureDetector(
                             onTap: () {
-                              // reviewCount queryParameters orqali uzatiladi.
                               context.pushNamed(
                                 AppRoutes.reviewsName,
                                 queryParameters: {
@@ -229,7 +227,6 @@ class ProductDetailScreen extends StatelessWidget {
                 children: [
                   IconButton(
                     onPressed: () {
-                      // Bosh (asosiy) sahifaga qaytish.
                       context.go(AppRoutes.products);
                     },
                     icon: const Icon(
@@ -300,4 +297,3 @@ class ProductDetailScreen extends StatelessWidget {
     );
   }
 }
-

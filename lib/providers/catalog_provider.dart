@@ -2,13 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../services/api_service.dart';
 
-/// Kategoriyalar (category api) uchun provider.
-///
-/// Platzi Store darsidagi `CatalogProvider` mantiqi: `fetchAll` orqali
-/// barcha kategoriyalarni olib kelamiz va state'ni UI'dan alohida boshqaramiz.
 class CatalogProvider extends ChangeNotifier {
-  CatalogProvider({ApiService? apiService})
-      : _api = apiService ?? ApiService();
+  CatalogProvider({ApiService? apiService}) : _api = apiService ?? ApiService();
 
   final ApiService _api;
 

@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../l10n/app_localizations.dart';
 import '../models/cart.dart';
@@ -14,7 +14,10 @@ class CheckoutSummaryScreen extends StatelessWidget {
       backgroundColor: Colors.white,
       body: SafeArea(
         child: AnimatedBuilder(
-          animation: Listenable.merge([CartManager.instance, CheckoutManager.instance]),
+          animation: Listenable.merge([
+            CartManager.instance,
+            CheckoutManager.instance,
+          ]),
           builder: (context, _) {
             final cart = CartManager.instance;
             final checkout = CheckoutManager.instance;
@@ -23,7 +26,6 @@ class CheckoutSummaryScreen extends StatelessWidget {
             return Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                
                 Padding(
                   padding: const EdgeInsets.only(left: 8, top: 8),
                   child: TextButton.icon(
@@ -44,7 +46,6 @@ class CheckoutSummaryScreen extends StatelessWidget {
                   ),
                 ),
 
-                
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 24),
                   child: Text(
@@ -58,14 +59,12 @@ class CheckoutSummaryScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 24),
 
-                
                 Expanded(
                   child: SingleChildScrollView(
                     padding: const EdgeInsets.symmetric(horizontal: 24),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
@@ -79,7 +78,6 @@ class CheckoutSummaryScreen extends StatelessWidget {
                             ),
                             TextButton(
                               onPressed: () {
-                                // Manzil sahifasiga qaytish (checkout -> payment -> shipping).
                                 context.pop();
                                 context.pop();
                               },
@@ -107,7 +105,6 @@ class CheckoutSummaryScreen extends StatelessWidget {
                         const SizedBox(height: 16),
                         const Divider(color: Color(0xFFF0F0F0), height: 32),
 
-                        
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
@@ -121,7 +118,6 @@ class CheckoutSummaryScreen extends StatelessWidget {
                             ),
                             TextButton(
                               onPressed: () {
-                                // To'lov sahifasiga qaytish.
                                 context.pop();
                               },
                               child: Text(
@@ -139,7 +135,6 @@ class CheckoutSummaryScreen extends StatelessWidget {
                         Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            
                             Container(
                               width: 64,
                               height: 44,
@@ -147,12 +142,14 @@ class CheckoutSummaryScreen extends StatelessWidget {
                                 color: Colors.white,
                                 borderRadius: BorderRadius.circular(10),
                                 border: Border.all(
-                                    color: Colors.grey[200]!, width: 1.5),
+                                  color: Colors.grey[200]!,
+                                  width: 1.5,
+                                ),
                               ),
                               child: _buildMiniCardLogo(checkout.paymentType),
                             ),
                             const SizedBox(width: 16),
-                            
+
                             Expanded(
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -191,7 +188,6 @@ class CheckoutSummaryScreen extends StatelessWidget {
                         const SizedBox(height: 16),
                         const Divider(color: Color(0xFFF0F0F0), height: 32),
 
-                        
                         Text(
                           l10n.reviewProducts,
                           style: const TextStyle(
@@ -217,12 +213,12 @@ class CheckoutSummaryScreen extends StatelessWidget {
                                 child: Image.network(
                                   product.image,
                                   fit: BoxFit.contain,
-                                  errorBuilder:
-                                      (context, error, stackTrace) => Icon(
-                                    Icons.image_not_supported_outlined,
-                                    color: Colors.grey[400],
-                                    size: 24,
-                                  ),
+                                  errorBuilder: (context, error, stackTrace) =>
+                                      Icon(
+                                        Icons.image_not_supported_outlined,
+                                        color: Colors.grey[400],
+                                        size: 24,
+                                      ),
                                 ),
                               );
                             }).toList(),
@@ -233,7 +229,6 @@ class CheckoutSummaryScreen extends StatelessWidget {
                   ),
                 ),
 
-                
                 Padding(
                   padding: const EdgeInsets.all(24),
                   child: SizedBox(
@@ -328,7 +323,6 @@ class CheckoutSummaryScreen extends StatelessWidget {
         ),
       );
     } else {
-      
       return Center(
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -357,4 +351,3 @@ class CheckoutSummaryScreen extends StatelessWidget {
     }
   }
 }
-

@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../l10n/app_localizations.dart';
 import '../router/app_router.dart';
@@ -41,9 +41,7 @@ class _NewPasswordScreenState extends State<NewPasswordScreen> {
             return SingleChildScrollView(
               physics: const ClampingScrollPhysics(),
               child: ConstrainedBox(
-                constraints: BoxConstraints(
-                  minHeight: constraints.maxHeight,
-                ),
+                constraints: BoxConstraints(minHeight: constraints.maxHeight),
                 child: IntrinsicHeight(
                   child: Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 32.0),
@@ -53,7 +51,7 @@ class _NewPasswordScreenState extends State<NewPasswordScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           const SizedBox(height: 80),
-                          
+
                           Text(
                             l10n.newPassword,
                             style: const TextStyle(
@@ -81,16 +79,24 @@ class _NewPasswordScreenState extends State<NewPasswordScreen> {
                               fontWeight: FontWeight.w500,
                             ),
                             decoration: InputDecoration(
-                              contentPadding: const EdgeInsets.symmetric(vertical: 8),
+                              contentPadding: const EdgeInsets.symmetric(
+                                vertical: 8,
+                              ),
                               hintText: l10n.enterNewPassword,
                               hintStyle: TextStyle(
-                                color: const Color(0xFF2D2D7F).withValues(alpha: 0.4),
+                                color: const Color(
+                                  0xFF2D2D7F,
+                                ).withValues(alpha: 0.4),
                                 fontSize: 15,
                               ),
                               suffixIcon: IconButton(
                                 icon: Icon(
-                                  _obscurePassword ? Icons.visibility_off_outlined : Icons.visibility_outlined,
-                                  color: const Color(0xFF2D2D7F).withValues(alpha: 0.6),
+                                  _obscurePassword
+                                      ? Icons.visibility_off_outlined
+                                      : Icons.visibility_outlined,
+                                  color: const Color(
+                                    0xFF2D2D7F,
+                                  ).withValues(alpha: 0.6),
                                   size: 22,
                                 ),
                                 onPressed: () {
@@ -100,16 +106,28 @@ class _NewPasswordScreenState extends State<NewPasswordScreen> {
                                 },
                               ),
                               enabledBorder: const UnderlineInputBorder(
-                                borderSide: BorderSide(color: Color(0xFFD4C3B7), width: 1.5),
+                                borderSide: BorderSide(
+                                  color: Color(0xFFD4C3B7),
+                                  width: 1.5,
+                                ),
                               ),
                               focusedBorder: const UnderlineInputBorder(
-                                borderSide: BorderSide(color: Color(0xFF2D2D7F), width: 2.0),
+                                borderSide: BorderSide(
+                                  color: Color(0xFF2D2D7F),
+                                  width: 2.0,
+                                ),
                               ),
                               errorBorder: const UnderlineInputBorder(
-                                borderSide: BorderSide(color: Colors.redAccent, width: 1.5),
+                                borderSide: BorderSide(
+                                  color: Colors.redAccent,
+                                  width: 1.5,
+                                ),
                               ),
                               focusedErrorBorder: const UnderlineInputBorder(
-                                borderSide: BorderSide(color: Colors.redAccent, width: 2.0),
+                                borderSide: BorderSide(
+                                  color: Colors.redAccent,
+                                  width: 2.0,
+                                ),
                               ),
                             ),
                             validator: (value) {
@@ -124,7 +142,6 @@ class _NewPasswordScreenState extends State<NewPasswordScreen> {
                           ),
                           const SizedBox(height: 36),
 
-                          
                           Text(
                             l10n.confirmPassword,
                             style: const TextStyle(
@@ -142,35 +159,56 @@ class _NewPasswordScreenState extends State<NewPasswordScreen> {
                               fontWeight: FontWeight.w500,
                             ),
                             decoration: InputDecoration(
-                              contentPadding: const EdgeInsets.symmetric(vertical: 8),
+                              contentPadding: const EdgeInsets.symmetric(
+                                vertical: 8,
+                              ),
                               hintText: l10n.confirmNewPassword,
                               hintStyle: TextStyle(
-                                color: const Color(0xFF2D2D7F).withValues(alpha: 0.4),
+                                color: const Color(
+                                  0xFF2D2D7F,
+                                ).withValues(alpha: 0.4),
                                 fontSize: 15,
                               ),
                               suffixIcon: IconButton(
                                 icon: Icon(
-                                  _obscureConfirmPassword ? Icons.visibility_off_outlined : Icons.visibility_outlined,
-                                  color: const Color(0xFF2D2D7F).withValues(alpha: 0.6),
+                                  _obscureConfirmPassword
+                                      ? Icons.visibility_off_outlined
+                                      : Icons.visibility_outlined,
+                                  color: const Color(
+                                    0xFF2D2D7F,
+                                  ).withValues(alpha: 0.6),
                                   size: 22,
                                 ),
                                 onPressed: () {
                                   setState(() {
-                                    _obscureConfirmPassword = !_obscureConfirmPassword;
+                                    _obscureConfirmPassword =
+                                        !_obscureConfirmPassword;
                                   });
                                 },
                               ),
                               enabledBorder: const UnderlineInputBorder(
-                                borderSide: BorderSide(color: Color(0xFFD4C3B7), width: 1.5),
+                                borderSide: BorderSide(
+                                  color: Color(0xFFD4C3B7),
+                                  width: 1.5,
+                                ),
                               ),
                               focusedBorder: const UnderlineInputBorder(
-                                borderSide: BorderSide(color: Color(0xFF2D2D7F), width: 2.0),
+                                borderSide: BorderSide(
+                                  color: Color(0xFF2D2D7F),
+                                  width: 2.0,
+                                ),
                               ),
                               errorBorder: const UnderlineInputBorder(
-                                borderSide: BorderSide(color: Colors.redAccent, width: 1.5),
+                                borderSide: BorderSide(
+                                  color: Colors.redAccent,
+                                  width: 1.5,
+                                ),
                               ),
                               focusedErrorBorder: const UnderlineInputBorder(
-                                borderSide: BorderSide(color: Colors.redAccent, width: 2.0),
+                                borderSide: BorderSide(
+                                  color: Colors.redAccent,
+                                  width: 2.0,
+                                ),
                               ),
                             ),
                             validator: (value) {
@@ -185,7 +223,6 @@ class _NewPasswordScreenState extends State<NewPasswordScreen> {
                           ),
                           const SizedBox(height: 48),
 
-                          
                           SizedBox(
                             width: double.infinity,
                             height: 56,
@@ -223,4 +260,3 @@ class _NewPasswordScreenState extends State<NewPasswordScreen> {
     );
   }
 }
-

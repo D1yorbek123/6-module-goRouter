@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../l10n/app_localizations.dart';
 import '../router/app_router.dart';
@@ -22,7 +22,6 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
 
   void _handleSend() {
     if (_formKey.currentState!.validate()) {
-      // email queryParameters orqali uzatiladi.
       context.pushNamed(
         AppRoutes.instructionsSentName,
         queryParameters: {'email': _emailController.text.trim()},
@@ -41,9 +40,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
             return SingleChildScrollView(
               physics: const ClampingScrollPhysics(),
               child: ConstrainedBox(
-                constraints: BoxConstraints(
-                  minHeight: constraints.maxHeight,
-                ),
+                constraints: BoxConstraints(minHeight: constraints.maxHeight),
                 child: IntrinsicHeight(
                   child: Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 32.0),
@@ -53,7 +50,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           const SizedBox(height: 20),
-                          
+
                           GestureDetector(
                             onTap: () => context.pop(),
                             child: Row(
@@ -78,7 +75,6 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                           ),
                           const SizedBox(height: 100),
 
-                          
                           Center(
                             child: Text(
                               l10n.passwordResetTitle,
@@ -92,7 +88,9 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                           const SizedBox(height: 16),
                           Center(
                             child: Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: 16),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 16,
+                              ),
                               child: Text(
                                 l10n.enterEmailResetInstruction,
                                 textAlign: TextAlign.center,
@@ -107,7 +105,6 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                           ),
                           const SizedBox(height: 60),
 
-                          
                           Text(
                             l10n.email,
                             style: const TextStyle(
@@ -125,23 +122,39 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                               fontWeight: FontWeight.w500,
                             ),
                             decoration: InputDecoration(
-                              contentPadding: const EdgeInsets.symmetric(vertical: 8),
+                              contentPadding: const EdgeInsets.symmetric(
+                                vertical: 8,
+                              ),
                               hintText: l10n.enterEmailAddress,
                               hintStyle: TextStyle(
-                                color: const Color(0xFF2D2D7F).withValues(alpha: 0.4),
+                                color: const Color(
+                                  0xFF2D2D7F,
+                                ).withValues(alpha: 0.4),
                                 fontSize: 15,
                               ),
                               enabledBorder: const UnderlineInputBorder(
-                                borderSide: BorderSide(color: Color(0xFFD4C3B7), width: 1.5),
+                                borderSide: BorderSide(
+                                  color: Color(0xFFD4C3B7),
+                                  width: 1.5,
+                                ),
                               ),
                               focusedBorder: const UnderlineInputBorder(
-                                borderSide: BorderSide(color: Color(0xFF2D2D7F), width: 2.0),
+                                borderSide: BorderSide(
+                                  color: Color(0xFF2D2D7F),
+                                  width: 2.0,
+                                ),
                               ),
                               errorBorder: const UnderlineInputBorder(
-                                borderSide: BorderSide(color: Colors.redAccent, width: 1.5),
+                                borderSide: BorderSide(
+                                  color: Colors.redAccent,
+                                  width: 1.5,
+                                ),
                               ),
                               focusedErrorBorder: const UnderlineInputBorder(
-                                borderSide: BorderSide(color: Colors.redAccent, width: 2.0),
+                                borderSide: BorderSide(
+                                  color: Colors.redAccent,
+                                  width: 2.0,
+                                ),
                               ),
                             ),
                             validator: (value) {
@@ -149,7 +162,8 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                                 return l10n.pleaseEnterEmail;
                               }
                               final trimmed = value.trim();
-                              if (!trimmed.contains('@') || !trimmed.contains('.')) {
+                              if (!trimmed.contains('@') ||
+                                  !trimmed.contains('.')) {
                                 return l10n.pleaseEnterValidEmail;
                               }
                               return null;
@@ -157,7 +171,6 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                           ),
                           const SizedBox(height: 48),
 
-                          
                           SizedBox(
                             width: double.infinity,
                             height: 56,
@@ -195,4 +208,3 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
     );
   }
 }
-

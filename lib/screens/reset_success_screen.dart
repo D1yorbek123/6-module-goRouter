@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../l10n/app_localizations.dart';
 import '../router/app_router.dart';
@@ -18,7 +18,7 @@ class ResetSuccessScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const SizedBox(height: 20),
-              
+
               GestureDetector(
                 onTap: () {
                   context.go(AppRoutes.signIn);
@@ -45,7 +45,6 @@ class ResetSuccessScreen extends StatelessWidget {
               ),
               const Spacer(flex: 3),
 
-              
               Center(
                 child: Text(
                   l10n.newPassword,
@@ -75,7 +74,6 @@ class ResetSuccessScreen extends StatelessWidget {
               ),
               const Spacer(flex: 4),
 
-              
               SizedBox(
                 width: double.infinity,
                 height: 56,
@@ -108,4 +106,3 @@ class ResetSuccessScreen extends StatelessWidget {
     );
   }
 }
-

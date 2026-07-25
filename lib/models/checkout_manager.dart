@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 
 class CheckoutManager extends ChangeNotifier {
   static final CheckoutManager instance = CheckoutManager._internal();
@@ -14,7 +14,7 @@ class CheckoutManager extends ChangeNotifier {
   String postcode = '10114';
   String street = 'Schinkenstraße 35';
 
-  String paymentType = 'Mastercard'; 
+  String paymentType = 'Mastercard';
   String cardholderName = 'Gabriel Chapman';
   String cardNumber = '*** **** **** 5708';
   String expiryDate = '06/23';
@@ -51,4 +51,3 @@ class CheckoutManager extends ChangeNotifier {
     notifyListeners();
   }
 }
-

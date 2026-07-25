@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../l10n/app_localizations.dart';
 import '../router/app_router.dart';
@@ -18,14 +18,12 @@ class _FacebookLoginScreenState extends State<FacebookLoginScreen> {
       _isLoading = true;
     });
 
-    
     Future.delayed(const Duration(milliseconds: 1500), () {
       if (mounted) {
         setState(() {
           _isLoading = false;
         });
 
-        
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Row(
@@ -56,7 +54,6 @@ class _FacebookLoginScreenState extends State<FacebookLoginScreen> {
       body: SafeArea(
         child: Column(
           children: [
-            
             Container(
               height: 56,
               padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -80,7 +77,7 @@ class _FacebookLoginScreenState extends State<FacebookLoginScreen> {
                     ),
                   ),
                   const Spacer(),
-                  
+
                   Container(
                     width: 180,
                     height: 36,
@@ -110,19 +107,17 @@ class _FacebookLoginScreenState extends State<FacebookLoginScreen> {
                     ),
                   ),
                   const Spacer(),
-                  const SizedBox(width: 50), 
+                  const SizedBox(width: 50),
                 ],
               ),
             ),
 
-            
             Container(
               height: 50,
               color: const Color(0xFF3B5998),
               padding: const EdgeInsets.symmetric(horizontal: 16),
               child: Row(
                 children: [
-                  
                   Container(
                     width: 28,
                     height: 28,
@@ -154,7 +149,6 @@ class _FacebookLoginScreenState extends State<FacebookLoginScreen> {
               ),
             ),
 
-            
             Expanded(
               child: _isLoading
                   ? const Center(
@@ -169,7 +163,6 @@ class _FacebookLoginScreenState extends State<FacebookLoginScreen> {
                         children: [
                           const SizedBox(height: 60),
 
-                          
                           Container(
                             width: 80,
                             height: 80,
@@ -190,7 +183,6 @@ class _FacebookLoginScreenState extends State<FacebookLoginScreen> {
                           ),
                           const SizedBox(height: 40),
 
-                          
                           Text(
                             l10n.shopinWillReceive,
                             style: const TextStyle(
@@ -209,7 +201,6 @@ class _FacebookLoginScreenState extends State<FacebookLoginScreen> {
                           ),
                           const SizedBox(height: 100),
 
-                          
                           SizedBox(
                             width: double.infinity,
                             height: 48,
@@ -234,11 +225,12 @@ class _FacebookLoginScreenState extends State<FacebookLoginScreen> {
                           ),
                           const SizedBox(height: 16),
 
-                          
                           GestureDetector(
                             onTap: () => context.pop(),
                             child: Padding(
-                              padding: const EdgeInsets.symmetric(vertical: 8.0),
+                              padding: const EdgeInsets.symmetric(
+                                vertical: 8.0,
+                              ),
                               child: Text(
                                 l10n.cancel,
                                 style: const TextStyle(
@@ -251,7 +243,6 @@ class _FacebookLoginScreenState extends State<FacebookLoginScreen> {
                           ),
                           const SizedBox(height: 60),
 
-                          
                           Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
@@ -276,7 +267,6 @@ class _FacebookLoginScreenState extends State<FacebookLoginScreen> {
                     ),
             ),
 
-            
             Container(
               height: 50,
               decoration: const BoxDecoration(
@@ -338,4 +328,3 @@ class _FacebookLoginScreenState extends State<FacebookLoginScreen> {
     );
   }
 }
-

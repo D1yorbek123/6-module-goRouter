@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../l10n/app_localizations.dart';
 import '../models/cart.dart';
@@ -28,18 +28,14 @@ class _CongratulationsScreenState extends State<CongratulationsScreen> {
       backgroundColor: const Color(0xFFFBE8DB),
       body: Stack(
         children: [
-          
-          CustomPaint(
-            size: size,
-            painter: _BlobPainter(),
-          ),
+          CustomPaint(size: size, painter: _BlobPainter()),
           SafeArea(
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 32),
               child: Column(
                 children: [
                   const Spacer(flex: 3),
-                  
+
                   Text(
                     l10n.congratulations,
                     textAlign: TextAlign.center,
@@ -65,13 +61,11 @@ class _CongratulationsScreenState extends State<CongratulationsScreen> {
                   ),
                   const Spacer(flex: 4),
 
-                  
                   SizedBox(
                     width: double.infinity,
                     height: 56,
                     child: ElevatedButton(
                       onPressed: () {
-                        // Xaridni davom ettirish - asosiy sahifaga qaytish.
                         context.go(AppRoutes.products);
                       },
                       style: ElevatedButton.styleFrom(
@@ -102,7 +96,6 @@ class _CongratulationsScreenState extends State<CongratulationsScreen> {
   }
 }
 
-
 class _BlobPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
@@ -110,31 +103,44 @@ class _BlobPainter extends CustomPainter {
     final topPath = Path()
       ..moveTo(size.width * 0.6, 0)
       ..cubicTo(
-        size.width * 0.58, size.height * 0.02,
-        size.width * 0.62, size.height * 0.08,
-        size.width * 0.72, size.height * 0.12,
+        size.width * 0.58,
+        size.height * 0.02,
+        size.width * 0.62,
+        size.height * 0.08,
+        size.width * 0.72,
+        size.height * 0.12,
       )
       ..cubicTo(
-        size.width * 0.82, size.height * 0.16,
-        size.width * 0.95, size.height * 0.14,
-        size.width, size.height * 0.16,
+        size.width * 0.82,
+        size.height * 0.16,
+        size.width * 0.95,
+        size.height * 0.14,
+        size.width,
+        size.height * 0.16,
       )
       ..lineTo(size.width, 0)
       ..close();
     canvas.drawPath(topPath, topPaint);
 
-    final peachPaint = Paint()..color = const Color(0xFFF5D0B5).withValues(alpha: 0.7);
+    final peachPaint = Paint()
+      ..color = const Color(0xFFF5D0B5).withValues(alpha: 0.7);
     final peachPath = Path()
       ..moveTo(0, size.height * 0.68)
       ..cubicTo(
-        size.width * 0.15, size.height * 0.62,
-        size.width * 0.45, size.height * 0.58,
-        size.width * 0.65, size.height * 0.65,
+        size.width * 0.15,
+        size.height * 0.62,
+        size.width * 0.45,
+        size.height * 0.58,
+        size.width * 0.65,
+        size.height * 0.65,
       )
       ..cubicTo(
-        size.width * 0.85, size.height * 0.72,
-        size.width * 1.0, size.height * 0.70,
-        size.width, size.height * 0.72,
+        size.width * 0.85,
+        size.height * 0.72,
+        size.width * 1.0,
+        size.height * 0.70,
+        size.width,
+        size.height * 0.72,
       )
       ..lineTo(size.width, size.height)
       ..lineTo(0, size.height)
@@ -145,19 +151,28 @@ class _BlobPainter extends CustomPainter {
     final yellowPath = Path()
       ..moveTo(0, size.height * 0.70)
       ..cubicTo(
-        size.width * 0.05, size.height * 0.62,
-        size.width * 0.18, size.height * 0.56,
-        size.width * 0.30, size.height * 0.60,
+        size.width * 0.05,
+        size.height * 0.62,
+        size.width * 0.18,
+        size.height * 0.56,
+        size.width * 0.30,
+        size.height * 0.60,
       )
       ..cubicTo(
-        size.width * 0.48, size.height * 0.66,
-        size.width * 0.42, size.height * 0.82,
-        size.width * 0.28, size.height * 0.88,
+        size.width * 0.48,
+        size.height * 0.66,
+        size.width * 0.42,
+        size.height * 0.82,
+        size.width * 0.28,
+        size.height * 0.88,
       )
       ..cubicTo(
-        size.width * 0.14, size.height * 0.93,
-        0, size.height * 0.90,
-        0, size.height * 0.85,
+        size.width * 0.14,
+        size.height * 0.93,
+        0,
+        size.height * 0.90,
+        0,
+        size.height * 0.85,
       )
       ..close();
     canvas.drawPath(yellowPath, yellowPaint);
@@ -166,4 +181,3 @@ class _BlobPainter extends CustomPainter {
   @override
   bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
-

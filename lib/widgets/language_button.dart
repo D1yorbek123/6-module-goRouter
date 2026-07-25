@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import '../locale_controller.dart';
 
-/// AppBar yoki istalgan header'ga qo'yish uchun til tanlash tugmasi.
 class LanguageButton extends StatelessWidget {
   final Color color;
   const LanguageButton({super.key, this.color = const Color(0xFF2D2D7F)});

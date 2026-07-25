@@ -1,11 +1,5 @@
 import 'package:flutter/material.dart';
 
-/// fakestoreapi.com dan keladigan mahsulot modeli.
-///
-/// API javobidagi maydonlar (title, image, rating.rate/count) ilovaning
-/// mavjud UI qismlari kutgan nomlarga (name, image, rating, reviewCount)
-/// moslashtirilgan. Shu tufayli mavjud dizayn kodlariga minimal o'zgartirish
-/// bilan networkingni ulash mumkin bo'ladi.
 class Product {
   final int id;
   final String name;
@@ -29,9 +23,6 @@ class Product {
     required this.bgColor,
   });
 
-  /// API `image`i URL bo'lganligi sababli, kartochkaning orqa foni uchun
-  /// rang API'da yo'q. Shu bois `id` asosida sikllanuvchi pastel palitradan
-  /// rang tanlaymiz — bu dizayndagi rang-barang kartochka ko'rinishini saqlaydi.
   static const List<Color> _bgPalette = [
     Color(0xFFDCF0FF),
     Color(0xFFFFF3D4),

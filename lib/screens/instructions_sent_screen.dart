@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../l10n/app_localizations.dart';
 import '../router/app_router.dart';
@@ -19,7 +19,7 @@ class InstructionsSentScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const SizedBox(height: 20),
-              
+
               GestureDetector(
                 onTap: () => context.pop(),
                 child: Row(
@@ -52,7 +52,6 @@ class InstructionsSentScreen extends StatelessWidget {
               ),
               const SizedBox(height: 48),
 
-              
               Center(
                 child: Text(
                   l10n.instructionsSent,
@@ -82,7 +81,6 @@ class InstructionsSentScreen extends StatelessWidget {
               ),
               const Spacer(flex: 3),
 
-              
               SizedBox(
                 width: double.infinity,
                 height: 56,
@@ -122,53 +120,69 @@ class InstructionsSentScreen extends StatelessWidget {
 class _MiniBlobPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
-    
-    final peachPaint = Paint()..color = const Color(0xFFF5D0B5).withValues(alpha: 0.6);
+    final peachPaint = Paint()
+      ..color = const Color(0xFFF5D0B5).withValues(alpha: 0.6);
     final peachPath = Path()
       ..moveTo(size.width * 0.2, size.height * 0.4)
       ..cubicTo(
-        size.width * 0.1, size.height * 0.2,
-        size.width * 0.4, size.height * 0.1,
-        size.width * 0.5, size.height * 0.3,
+        size.width * 0.1,
+        size.height * 0.2,
+        size.width * 0.4,
+        size.height * 0.1,
+        size.width * 0.5,
+        size.height * 0.3,
       )
       ..cubicTo(
-        size.width * 0.6, size.height * 0.5,
-        size.width * 0.3, size.height * 0.6,
-        size.width * 0.2, size.height * 0.4,
+        size.width * 0.6,
+        size.height * 0.5,
+        size.width * 0.3,
+        size.height * 0.6,
+        size.width * 0.2,
+        size.height * 0.4,
       )
       ..close();
     canvas.drawPath(peachPath, peachPaint);
 
-    
     final yellowPaint = Paint()..color = const Color(0xFFE8A838);
     final yellowPath = Path()
       ..moveTo(size.width * 0.55, size.height * 0.4)
       ..cubicTo(
-        size.width * 0.65, size.height * 0.25,
-        size.width * 0.9, size.height * 0.3,
-        size.width * 0.85, size.height * 0.55,
+        size.width * 0.65,
+        size.height * 0.25,
+        size.width * 0.9,
+        size.height * 0.3,
+        size.width * 0.85,
+        size.height * 0.55,
       )
       ..cubicTo(
-        size.width * 0.8, size.height * 0.75,
-        size.width * 0.45, size.height * 0.65,
-        size.width * 0.55, size.height * 0.4,
+        size.width * 0.8,
+        size.height * 0.75,
+        size.width * 0.45,
+        size.height * 0.65,
+        size.width * 0.55,
+        size.height * 0.4,
       )
       ..close();
     canvas.drawPath(yellowPath, yellowPaint);
 
-    
     final orangePaint = Paint()..color = const Color(0xFFEF6C4A);
     final orangePath = Path()
       ..moveTo(size.width * 0.3, size.height * 0.5)
       ..cubicTo(
-        size.width * 0.25, size.height * 0.3,
-        size.width * 0.55, size.height * 0.2,
-        size.width * 0.6, size.height * 0.45,
+        size.width * 0.25,
+        size.height * 0.3,
+        size.width * 0.55,
+        size.height * 0.2,
+        size.width * 0.6,
+        size.height * 0.45,
       )
       ..cubicTo(
-        size.width * 0.65, size.height * 0.7,
-        size.width * 0.35, size.height * 0.75,
-        size.width * 0.3, size.height * 0.5,
+        size.width * 0.65,
+        size.height * 0.7,
+        size.width * 0.35,
+        size.height * 0.75,
+        size.width * 0.3,
+        size.height * 0.5,
       )
       ..close();
     canvas.drawPath(orangePath, orangePaint);
@@ -177,4 +191,3 @@ class _MiniBlobPainter extends CustomPainter {
   @override
   bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
-

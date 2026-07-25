@@ -24,7 +24,7 @@ class _ProductListScreenState extends State<ProductListScreen> {
   @override
   void initState() {
     super.initState();
-    // Infinite scrolling: skroll oxiriga yaqinlashganda keyingi qismni yuklaymiz.
+
     _scrollController.addListener(_onScroll);
   }
 
@@ -43,7 +43,6 @@ class _ProductListScreenState extends State<ProductListScreen> {
     super.dispose();
   }
 
-  /// API kategoriya nomlarini ("men's clothing") chiroyli ko'rinishga keltiradi.
   String _prettyCategory(String category) {
     return category
         .split(' ')
@@ -81,7 +80,6 @@ class _ProductListScreenState extends State<ProductListScreen> {
                       const LanguageButton(),
                       IconButton(
                         onPressed: () {
-                          // showSearch orqali SearchDelegate ochiladi.
                           showSearch(
                             context: context,
                             delegate: ProductSearchDelegate(
@@ -109,8 +107,9 @@ class _ProductListScreenState extends State<ProductListScreen> {
                                 },
                                 icon: Icon(
                                   Icons.shopping_bag_outlined,
-                                  color: theme.colorScheme.onSurface
-                                      .withValues(alpha: 0.85),
+                                  color: theme.colorScheme.onSurface.withValues(
+                                    alpha: 0.85,
+                                  ),
                                   size: 28,
                                 ),
                               ),
@@ -149,7 +148,7 @@ class _ProductListScreenState extends State<ProductListScreen> {
               ),
             ),
             const SizedBox(height: 16),
-            // --- Kategoriyalar (category api) ---
+
             _CategoryBar(prettyCategory: _prettyCategory),
             Padding(
               padding: const EdgeInsets.only(right: 24, top: 8),
@@ -163,7 +162,7 @@ class _ProductListScreenState extends State<ProductListScreen> {
               ),
             ),
             const SizedBox(height: 8),
-            // --- Mahsulotlar (product api) + pagination + pull to refresh ---
+
             Expanded(
               child: Consumer<HomeProvider>(
                 builder: (context, provider, _) {
@@ -187,11 +186,11 @@ class _ProductListScreenState extends State<ProductListScreen> {
                       padding: const EdgeInsets.fromLTRB(24, 0, 24, 16),
                       gridDelegate:
                           const SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: 2,
-                        crossAxisSpacing: 16,
-                        mainAxisSpacing: 16,
-                        childAspectRatio: 0.72,
-                      ),
+                            crossAxisCount: 2,
+                            crossAxisSpacing: 16,
+                            mainAxisSpacing: 16,
+                            childAspectRatio: 0.72,
+                          ),
                       itemCount: provider.products.length,
                       itemBuilder: (context, index) {
                         return _ProductCard(product: provider.products[index]);
@@ -201,7 +200,7 @@ class _ProductListScreenState extends State<ProductListScreen> {
                 },
               ),
             ),
-            // Pagination yuklanish indikatori.
+
             Consumer<HomeProvider>(
               builder: (context, provider, _) {
                 if (!provider.isLoadingMore) return const SizedBox.shrink();
@@ -224,7 +223,6 @@ class _ProductListScreenState extends State<ProductListScreen> {
   }
 }
 
-/// Kategoriya tab'lari: "All" + fakestoreapi kategoriyalari.
 class _CategoryBar extends StatelessWidget {
   final String Function(String) prettyCategory;
   const _CategoryBar({required this.prettyCategory});
@@ -249,7 +247,7 @@ class _CategoryBar extends StatelessWidget {
               ),
             );
           }
-          // null => "All" tab.
+
           final tabs = <String?>[null, ...catalog.categories];
           return ListView.builder(
             scrollDirection: Axis.horizontal,
@@ -258,8 +256,7 @@ class _CategoryBar extends StatelessWidget {
             itemBuilder: (context, index) {
               final category = tabs[index];
               final isSelected = home.selectedCategory == category;
-              final label =
-                  category == null ? 'All' : prettyCategory(category);
+              final label = category == null ? 'All' : prettyCategory(category);
               return GestureDetector(
                 onTap: () => home.selectCategory(category),
                 child: Container(
@@ -270,12 +267,14 @@ class _CategoryBar extends StatelessWidget {
                       Text(
                         label,
                         style: theme.textTheme.titleMedium?.copyWith(
-                          fontWeight:
-                              isSelected ? FontWeight.w700 : FontWeight.w400,
+                          fontWeight: isSelected
+                              ? FontWeight.w700
+                              : FontWeight.w400,
                           color: isSelected
                               ? theme.colorScheme.primary
-                              : theme.colorScheme.onSurface
-                                  .withValues(alpha: 0.4),
+                              : theme.colorScheme.onSurface.withValues(
+                                  alpha: 0.4,
+                                ),
                         ),
                       ),
                       const SizedBox(height: 6),
@@ -340,7 +339,6 @@ class _ProductCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
-        // Product model obyekti extra orqali uzatiladi.
         context.push(AppRoutes.productDetail, extra: product);
       },
       child: Column(
@@ -352,9 +350,7 @@ class _ProductCard extends StatelessWidget {
               padding: const EdgeInsets.all(16),
               borderRadius: BorderRadius.circular(24),
               color: product.bgColor,
-              child: Center(
-                child: _NetworkProductImage(url: product.image),
-              ),
+              child: Center(child: _NetworkProductImage(url: product.image)),
             ),
           ),
           const SizedBox(height: 10),
@@ -386,7 +382,6 @@ class _ProductCard extends StatelessWidget {
   }
 }
 
-/// Network rasmni yuklash/xatolik holatlari bilan ko'rsatuvchi widget.
 class _NetworkProductImage extends StatelessWidget {
   final String url;
   const _NetworkProductImage({required this.url});

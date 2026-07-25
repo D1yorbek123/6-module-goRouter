@@ -1,12 +1,7 @@
-// ignore: unused_import
-import 'package:intl/intl.dart' as intl;
 import 'app_localizations.dart';
 
-// ignore_for_file: type=lint
-
-/// The translations for English (`en`).
 class AppLocalizationsEn extends AppLocalizations {
-  AppLocalizationsEn([String locale = 'en']) : super(locale);
+  AppLocalizationsEn([super.locale = 'en']);
 
   @override
   String get appTitle => 'ShopIn';
@@ -160,7 +155,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String deleteItemConfirm(String name) {
-    return 'Are you sure you want to delete \"$name\" from your cart?';
+    return 'Are you sure you want to delete "$name" from your cart?';
   }
 
   @override
@@ -344,7 +339,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String reviewLeftOn(String date) {
-    return '$date';
+    return date;
   }
 
   @override

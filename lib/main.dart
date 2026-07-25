@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'l10n/app_localizations.dart';
 import 'locale_controller.dart';
@@ -10,12 +10,12 @@ import 'theme/app_theme.dart';
 void main() {
   runApp(const ShopInApp());
 }
+
 class ShopInApp extends StatelessWidget {
   const ShopInApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    // Platzi Store darsidagidek: providerlarni MultiProvider ichida e'lon qilamiz.
     return MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (_) => CatalogProvider()..fetchAll()),
@@ -29,7 +29,8 @@ class ShopInApp extends StatelessWidget {
             locale: LocaleController.instance.locale,
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
-            onGenerateTitle: (context) => AppLocalizations.of(context)!.appTitle,
+            onGenerateTitle: (context) =>
+                AppLocalizations.of(context)!.appTitle,
             debugShowCheckedModeBanner: false,
             theme: AppTheme.lightTheme,
           );
@@ -38,4 +39,3 @@ class ShopInApp extends StatelessWidget {
     );
   }
 }
-
